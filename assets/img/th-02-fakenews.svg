@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 248" width="372" height="248" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="372" height="248" fill="#f6ebdc"/>
+
+  <!-- 2×2 被试间条件矩阵：右下格高亮 -->
+  <rect x="52" y="34" width="124" height="86" rx="10" fill="#ffffff" stroke="#e2c9a6"/>
+  <rect x="196" y="34" width="124" height="86" rx="10" fill="#ffffff" stroke="#e2c9a6"/>
+  <rect x="52" y="132" width="124" height="86" rx="10" fill="#ffffff" stroke="#e2c9a6"/>
+  <rect x="196" y="132" width="124" height="86" rx="10" fill="#c97713"/>
+
+  <!-- 每格的提问气泡 + 回答条 -->
+  <g fill="#e8d3b8">
+    <rect x="70" y="52" width="60" height="13" rx="6"/>
+    <rect x="70" y="73" width="42" height="13" rx="6"/>
+    <rect x="70" y="98" width="88" height="7" rx="3"/>
+  </g>
+  <g fill="#e8d3b8">
+    <rect x="214" y="52" width="60" height="13" rx="6"/>
+    <rect x="214" y="73" width="42" height="13" rx="6"/>
+    <rect x="214" y="98" width="88" height="7" rx="3"/>
+  </g>
+  <g fill="#e8d3b8">
+    <rect x="70" y="150" width="60" height="13" rx="6"/>
+    <rect x="70" y="171" width="42" height="13" rx="6"/>
+    <rect x="70" y="196" width="88" height="7" rx="3"/>
+  </g>
+  <g fill="#fbe6c9">
+    <rect x="214" y="150" width="60" height="13" rx="6"/>
+    <rect x="214" y="171" width="42" height="13" rx="6"/>
+    <rect x="214" y="196" width="88" height="7" rx="3"/>
+  </g>
+
+  <!-- 右侧条件轴：上＝回答侧，左＝提问侧 -->
+  <path d="M28 34 V218" stroke="#c9a97e" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M28 218 H344" stroke="#c9a97e" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M332 218 l12 -4 v8 z" fill="#c9a97e" opacity=".6"/>
+  <path d="M28 46 l-4 -12 h8 z" fill="#c9a97e" opacity=".6"/>
+</svg>

@@ -8,8 +8,8 @@
   <a href="mailto:xinyangsally@163.com">
     <img src="https://img.shields.io/badge/Email-xinyangsally@163.com-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
   </a>
-  <a href="https://xinyangsally.github.io/">
-    <img src="https://img.shields.io/badge/Website-xinyangsally.github.io-2f7fc1?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+  <a href="https://xinyangsally.github.io/XinyangSally/">
+    <img src="https://img.shields.io/badge/Website-Portfolio-2f7fc1?style=for-the-badge&logo=googlechrome&logoColor=white"/>
   </a>
   <a href="https://www.linkedin.com/in/xinyangwangsally">
     <img src="https://img.shields.io/badge/LinkedIn-Xinyang%20Wang-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
@@ -168,8 +168,8 @@ Trust Calibration & Overreliance       ·   Medical Image Analysis  ·   LLM Eva
 ## 📊 GitHub Stats
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=XinyangSally&show_icons=true&theme=tokyonight&hide_border=true&count_private=true"/>
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=XinyangSally&layout=compact&theme=tokyonight&hide_border=true"/>
+  <img height="165" alt="XinyangSally's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=XinyangSally&show_icons=true&theme=tokyonight&hide_border=true"/>
+  <img height="165" alt="Top languages by repository" src="https://github-readme-stats.vercel.app/api/top-langs/?username=XinyangSally&layout=compact&theme=tokyonight&hide_border=true"/>
 </div>
 
 ---

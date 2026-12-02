@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 248" width="372" height="248" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="372" height="248" fill="#e7eef7"/>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4a7ba6"/>
+    </marker>
+  </defs>
+
+  <!-- 切片 -->
+  <rect x="20" y="40" width="98" height="168" rx="9" fill="#ffffff" stroke="#c2d3e4"/>
+  <g fill="#8fb6d6">
+    <rect x="32" y="54" width="18" height="18" rx="3"/>
+    <rect x="56" y="54" width="18" height="18" rx="3" fill="#2f7fc1"/>
+    <rect x="80" y="54" width="18" height="18" rx="3" fill="#2f7fc1"/>
+    <rect x="32" y="80" width="18" height="18" rx="3" fill="#2f7fc1"/>
+    <rect x="56" y="80" width="18" height="18" rx="3" fill="#cfe0f0"/>
+    <rect x="80" y="80" width="18" height="18" rx="3"/>
+    <rect x="32" y="106" width="18" height="18" rx="3" fill="#cfe0f0"/>
+    <rect x="56" y="106" width="18" height="18" rx="3"/>
+    <rect x="80" y="106" width="18" height="18" rx="3" fill="#2f7fc1"/>
+    <rect x="32" y="132" width="18" height="18" rx="3"/>
+    <rect x="56" y="132" width="18" height="18" rx="3" fill="#2f7fc1"/>
+    <rect x="80" y="132" width="18" height="18" rx="3" fill="#cfe0f0"/>
+  </g>
+  <rect x="32" y="162" width="66" height="8" rx="4" fill="#dbe6f2"/>
+  <rect x="32" y="178" width="44" height="8" rx="4" fill="#dbe6f2"/>
+
+  <line x1="124" y1="124" x2="152" y2="124" stroke="#4a7ba6" stroke-width="2" marker-end="url(#a1)"/>
+
+  <!-- 多示例聚合 -->
+  <rect x="182" y="76" width="76" height="56" rx="7" fill="#a9c9e4"/>
+  <rect x="172" y="86" width="76" height="56" rx="7" fill="#7fadd4"/>
+  <rect x="162" y="96" width="76" height="56" rx="7" fill="#2f7fc1"/>
+  <circle cx="200" cy="124" r="6" fill="#ffffff" opacity=".85"/>
+  <circle cx="200" cy="124" r="3" fill="#2f7fc1"/>
+  <circle cx="218" cy="124" r="4" fill="#ffffff" opacity=".7"/>
+
+  <line x1="248" y1="124" x2="286" y2="124" stroke="#4a7ba6" stroke-width="2" marker-end="url(#a1)"/>
+
+  <!-- 分型输出 -->
+  <rect x="296" y="62" width="60" height="124" rx="9" fill="#ffffff" stroke="#c2d3e4"/>
+  <rect x="306" y="126" width="9" height="46" rx="3" fill="#c97713"/>
+  <rect x="320" y="96" width="9" height="76" rx="3" fill="#2f7fc1"/>
+  <rect x="334" y="140" width="9" height="32" rx="3" fill="#9dc0dd"/>
+  <rect x="306" y="74" width="40" height="6" rx="3" fill="#e2ebf5"/>
+</svg>

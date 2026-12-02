@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 248" width="372" height="248" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="372" height="248" fill="#e9f0f8"/>
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4a7ba6"/>
+    </marker>
+  </defs>
+
+  <!-- 输入问题 -->
+  <rect x="18" y="98" width="66" height="52" rx="9" fill="#ffffff" stroke="#c2d3e4"/>
+  <g fill="#dbe6f2">
+    <rect x="30" y="112" width="42" height="7" rx="3"/>
+    <rect x="30" y="128" width="28" height="7" rx="3"/>
+  </g>
+
+  <line x1="88" y1="124" x2="116" y2="124" stroke="#4a7ba6" stroke-width="2" marker-end="url(#a4)"/>
+
+  <!-- 不确定性门控（菱形） -->
+  <path d="M166 74 L212 124 L166 174 L120 124 Z" fill="#ffffff" stroke="#c97713" stroke-width="2.5"/>
+  <circle cx="166" cy="124" r="9" fill="#f7e8d3"/>
+  <circle cx="166" cy="124" r="4" fill="#c97713"/>
+
+  <!-- 上支：直接生成 -->
+  <path d="M166 72 V44 H236" stroke="#4a7ba6" stroke-width="2" fill="none" marker-end="url(#a4)"/>
+  <rect x="238" y="26" width="116" height="38" rx="9" fill="#2f7fc1"/>
+  <g fill="#ffffff" opacity=".85">
+    <rect x="252" y="38" width="52" height="6" rx="3"/>
+    <rect x="252" y="50" width="76" height="6" rx="3"/>
+  </g>
+
+  <!-- 下支：检索后作答 -->
+  <path d="M166 176 V204 H236" stroke="#4a7ba6" stroke-width="2" fill="none" marker-end="url(#a4)"/>
+  <rect x="238" y="186" width="116" height="38" rx="9" fill="#c97713"/>
+  <g fill="#ffffff" opacity=".85">
+    <rect x="252" y="198" width="52" height="6" rx="3"/>
+    <rect x="252" y="210" width="76" height="6" rx="3"/>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="04 DentalGPT · 项目详情" data-en="04 DentalGPT · Project">04 DentalGPT · 项目详情</title>
+<meta name="description" data-zh="04 DentalGPT项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。" data-en="Project detail for 04 DentalGPT: role, problem, method, outcome and boundary, plus tech stack, figures with captions, honest scoping and same-section navigation." content="04 DentalGPT项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html" title="回到首页 / Back to home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
+    </a>
+    <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    <div class="nav-tools">
+      <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
+        <button type="button" class="on" data-lang="zh" aria-pressed="true">中</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+      <a class="nav-cta" href="../../contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
+    </div>
+    <details class="nav-mobile">
+      <summary aria-label="展开导航菜单 / Open navigation menu"><span class="lang-zh">菜单 ☰</span><span class="lang-en">Menu ☰</span></summary>
+      <nav class="nav-menu" aria-label="移动端导航 / Mobile navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap-wide">
+<nav class="crumb" aria-label="Breadcrumb / 面包屑"><a href="../../index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a><span>›</span><a href="../../projects/index.html">Projects</a><span>›</span><span class="lang-zh">04 DentalGPT</span><span class="lang-en">04 DentalGPT</span></nav>
+<div class="page-head"><h1><span class="lang-zh">DentalGPT：只在模型不确定时才查库的牙科 RAG 系统。</span><span class="lang-en">DentalGPT: a dental RAG system that retrieves only when the model is unsure.</span></h1><p class="lead"><span class="lang-zh">课程团队项目 <span class="slug">04-dentalgpt</span> · 本人负责 RAG 设计（含门控）与数据集 / 知识库构建。</span><span class="lang-en">Course team project <span class="slug">04-dentalgpt</span> · I designed the RAG pipeline including gating and built the dataset / knowledge base.</span></p></div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section id="role"><h3><span class="lang-zh">角色与澄清</span><span class="lang-en">Role and clarification</span></h3><p><span class="lang-zh">课程团队项目，本人负责 RAG 设计（含门控）与数据集 / 知识库构建。<b>名为 GPT，但未训练任何模型，是 RAG 系统</b>。</span><span class="lang-en">Course team project; I designed the RAG pipeline including gating and built the dataset / knowledge base. <b>Despite the name GPT, no model was trained here; this is a RAG system</b>, stated upfront to avoid being read as independent model training or solo full-stack work.</span></p></section><section id="problem"><h3><span class="lang-zh">问题</span><span class="lang-en">Problem</span></h3><p><span class="lang-zh">牙科考题与资料大量是扫描版，常规做法对每个问题都检索知识库（always-RAG），慢且会引入无关段落。目标是让「要不要查库」由问题本身决定：模型有把握时直接答，没把握时才检索。</span><span class="lang-en">Dental exam material is largely scanned. The usual approach retrieves for every question (always-RAG), which is slow and pulls in irrelevant passages. The goal is to let the question decide whether to retrieve: answer directly when the model is confident, retrieve when it is not.</span></p></section><section id="method"><h3><span class="lang-zh">方法</span><span class="lang-en">Method</span></h3><p><span class="lang-zh">第一步做 ETL：扫描版考题经 MinerU 版面抽取、正则对齐与 JSON Schema 归一，15,000+ 页转成 3,700+ 条校验 QA。第二步做免训练门控：先裸生成 20 个 token，用 top-1 / top-2 的 logit margin 算不确定性，超过阈值才触发检索，否则直接生成。</span><span class="lang-en">First, ETL: scanned questions go through MinerU layout extraction, regex alignment and JSON Schema normalisation, turning 15,000+ pages into 3,700+ validated QA pairs. Second, training-free gating: generate 20 tokens bare, compute uncertainty from the top-1 / top-2 logit margin and retrieve only above a threshold.</span></p><details class="fold"><summary><span class="lang-zh">看门控怎么工作（U_mar 与阈值示意）</span><span class="lang-en">See how the gate works (U_mar and threshold)</span></summary><div class="fold-body"><span class="lang-zh">U_mar = 首个 token 的 top-1 logit 与 top-2 logit 之间的间隔。间隔大表示模型确定 → 直接生成；间隔小表示不确定 → 走知识库检索后再答。阈值在验证集上定，不训练额外门控模型，因此叫「免训练门控」。</span><span class="lang-en">U_mar is the gap between the top-1 and top-2 logits of the first token. A large gap means the model is confident → generate directly; a small gap means uncertainty → retrieve, then answer. The threshold is set on a validation set and no separate gate model is trained, hence "training-free gating".</span></div></details><div class="section-media"><img src="../../assets/img/22-dentalgpt-gate.svg" alt="图 · 门控流程"></div></section><section id="result"><h3><span class="lang-zh">量化成果</span><span class="lang-en">Results</span></h3><p><span class="lang-zh">检索率从 100% 降到 26.8%，端到端延迟从 3,280 毫秒降到 1,520 毫秒。增量检索开销从 +2,130 毫秒降到 +370 毫秒——<b>DentalGPT 的增量检索延迟降低 83%</b>。F1 为 72.5，对照 always-RAG 的 73.2，质量基本持平。</span><span class="lang-en">Retrieval rate fell from 100% to 26.8% and end-to-end latency from 3,280 to 1,520 ms (milliseconds only). Incremental retrieval overhead fell from +2,130 to +370 ms — <b>DentalGPT’s incremental retrieval latency is 83% lower</b>. F1 was 72.5 against 73.2 for always-RAG, so quality is essentially unchanged.</span></p><div class="section-media"><img src="../../assets/img/23-dentalgpt-table.svg" alt="图 · 三配置对照"></div></section><section id="boundary"><h3><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></h3><p><span class="lang-zh">门控会漏检：模型「自信但答错」时不会触发检索。高风险病理类问题应强制检索，不能把门控当作安全保证。</span><span class="lang-en">The gate misses cases: when the model is confidently wrong it will not retrieve. High-risk pathology questions should force retrieval; the gate is not a safety guarantee.</span></p></section>
+      <section id="cta">
+        <h3><span class="lang-zh">下一步</span><span class="lang-en">Next steps</span></h3>
+        <div class="cta-line"><a class="text-btn" href="../../contact/index.html"><span class="lang-zh">下载简历 ↗</span><span class="lang-en">Download CV ↗</span></a><a class="text-btn secondary" href="mailto:xinyangsally@163.com"><span class="lang-zh">邮件联系</span><span class="lang-en">Email me</span></a><a class="text-btn secondary" href="../../projects/index.html"><span class="lang-zh">看项目总览 →</span><span class="lang-en">See all projects →</span></a></div>
+      </section>
+    </div>
+
+    <aside class="detail-side" aria-label="Project at a glance / 项目速览">
+      <div class="side-block">
+        <h3><span class="lang-zh">项目速览</span><span class="lang-en">Project at a glance</span></h3>
+        <div class="side-kv">
+          <div><span class="k"><span class="lang-zh">角色</span><span class="lang-en">Role</span></span><div class="v"><span class="lang-zh">课程团队项目；本人负责 RAG 设计（含门控）与数据集 / 知识库</span><span class="lang-en">Course team project; I designed RAG including gating and built the dataset / knowledge base</span></div><div class="b"><span class="lang-zh">未训练 DentalGPT 模型</span><span class="lang-en">No DentalGPT model was trained</span></div></div>
+          <div><span class="k"><span class="lang-zh">状态</span><span class="lang-en">Status</span></span><div class="v"><span class="lang-zh">课程项目 · 团队</span><span class="lang-en">Course project · team</span></div><div class="b"><span class="lang-zh">slug：04-dentalgpt</span><span class="lang-en">slug: 04-dentalgpt</span></div></div>
+        </div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">技术栈</span><span class="lang-en">Tech stack</span></h3>
+        <p><span class="lang-zh">MinerU · 正则对齐 · JSON Schema · logit margin 门控 · 向量检索 · RAG</span><span class="lang-en">MinerU · regex alignment · JSON Schema · logit margin gating · vector retrieval · RAG</span></p>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">量化成果</span><span class="lang-en">Numbers and scope</span></h3>
+        <div class="side-kv"><div><span class="k"><span class="lang-zh">检索率</span><span class="lang-en">Retrieval rate</span></span><div class="v mono"><span class="lang-zh">100% → 26.8%</span><span class="lang-en">100% → 26.8%</span></div><div class="b"><span class="lang-zh">DentalGPT</span><span class="lang-en">DentalGPT</span></div></div><div><span class="k"><span class="lang-zh">端到端延迟</span><span class="lang-en">End-to-end latency</span></span><div class="v mono"><span class="lang-zh">3,280 → 1,520 毫秒</span><span class="lang-en">3,280 → 1,520 ms</span></div><div class="b"><span class="lang-zh"></span><span class="lang-en"></span></div></div><div><span class="k"><span class="lang-zh">增量检索延迟</span><span class="lang-en">Incremental retrieval latency</span></span><div class="v mono"><span class="lang-zh">降低 83%</span><span class="lang-en">83% lower</span></div><div class="b"><span class="lang-zh">DentalGPT 的增量检索延迟降低 83%</span><span class="lang-en">DentalGPT’s incremental retrieval latency is 83% lower</span></div></div></div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">本页导航</span><span class="lang-en">On this page</span></h3>
+        <nav class="anchor-nav" aria-label="Anchors / 锚点"><a href="#role"><span class="lang-zh">角色</span><span class="lang-en">Role</span></a><a href="#problem"><span class="lang-zh">问题</span><span class="lang-en">Problem</span></a><a href="#method"><span class="lang-zh">方法</span><span class="lang-en">Method</span></a><a href="#result"><span class="lang-zh">成果</span><span class="lang-en">Results</span></a><a href="#boundary"><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></a></nav>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="prevnext" aria-label="Same-section navigation / 同栏目导航"><a href="../../projects/03-enterprise-rag/index.html"><span class="lang-zh">← 上一个项目 · 03 企业规章 RAG</span><span class="lang-en">← Previous project · 03 Enterprise policy RAG</span></a><a href="../../projects/06-biomed-rag/index.html"><span class="lang-zh">下一个项目 · 06 BioMed-RAG →</span><span class="lang-en">Next project · 06 BioMed-RAG →</span></a></nav>
+
+</main>
+<footer class="footer">
+  <span class="lang-zh">© 2026 王欣阳 · 最后更新 2026-12 · PaperMod-Academic 风格 ·</span><span class="lang-en">© 2026 Xinyang Wang · Last updated 2026-12 · PaperMod-Academic style ·</span>
+  <a href="https://xinyangsally.github.io" target="_blank" rel="noopener noreferrer">xinyangsally.github.io</a> · <a href="mailto:xinyangsally@163.com">xinyangsally@163.com</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="03 企业规章 RAG · 项目详情" data-en="03 Enterprise policy RAG · Project">03 企业规章 RAG · 项目详情</title>
+<meta name="description" data-zh="03 企业规章 RAG项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。" data-en="Project detail for 03 Enterprise policy RAG: role, problem, method, outcome and boundary, plus tech stack, figures with captions, honest scoping and same-section navigation." content="03 企业规章 RAG项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html" title="回到首页 / Back to home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
+    </a>
+    <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    <div class="nav-tools">
+      <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
+        <button type="button" class="on" data-lang="zh" aria-pressed="true">中</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+      <a class="nav-cta" href="../../contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
+    </div>
+    <details class="nav-mobile">
+      <summary aria-label="展开导航菜单 / Open navigation menu"><span class="lang-zh">菜单 ☰</span><span class="lang-en">Menu ☰</span></summary>
+      <nav class="nav-menu" aria-label="移动端导航 / Mobile navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap-wide">
+<nav class="crumb" aria-label="Breadcrumb / 面包屑"><a href="../../index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a><span>›</span><a href="../../projects/index.html">Projects</a><span>›</span><span class="lang-zh">03 企业规章 RAG</span><span class="lang-en">03 Enterprise policy RAG</span></nav>
+<div class="page-head"><h1><span class="lang-zh">企业规章制度问答：先证明它哪里会答错，再说它能不能用。</span><span class="lang-en">Enterprise policy QA: show where it fails before claiming it works.</span></h1><p class="lead"><span class="lang-zh">实习项目 <span class="slug">03-enterprise-rag</span> · 独立负责知识库落地与评测体系从 0 到 1。</span><span class="lang-en">Internship project <span class="slug">03-enterprise-rag</span> · I independently built the knowledge base and the evaluation pipeline from zero.</span></p></div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section id="role"><h3><span class="lang-zh">角色与澄清</span><span class="lang-en">Role and clarification</span></h3><p><span class="lang-zh">实习期间独立负责知识库落地与评测体系从 0 到 1。展示内容全部脱敏：不出现客户名、内部路径或任何明文密钥。</span><span class="lang-en">During the internship I independently built the knowledge base and the evaluation pipeline from zero. Everything shown is de-identified: no client names, internal paths or plain-text secrets.</span></p></section><section id="problem"><h3><span class="lang-zh">问题</span><span class="lang-en">Problem</span></h3><p><span class="lang-zh">企业制度条目跨章节互相引用，通用大模型容易凭印象编造条款。要回答「能不能用」，先要有一套能复现的评测，指出它具体答错在哪里。</span><span class="lang-en">Enterprise policy clauses reference each other across sections, and general LLMs tend to invent plausible-sounding rules. Before asking whether the system is usable, we need a reproducible evaluation showing exactly where it fails.</span></p></section><section id="method"><h3><span class="lang-zh">方法</span><span class="lang-en">Method</span></h3><p><span class="lang-zh">用 RAGFlow + DeepDoc 按条款切分，答案附引用锚点；搭四段式流水线，从 QA 生成到 RAGAS 打分，118 题按单章节 / 跨章节 / 具体数字分层。</span><span class="lang-en">RAGFlow + DeepDoc chunk by clause and answers carry citation anchors. A four-stage pipeline runs from QA generation to RAGAS scoring; 118 questions are stratified by single-section, cross-section and specific-number cases.</span></p><details class="fold"><summary><span class="lang-zh">看评测流水线</span><span class="lang-en">See the evaluation pipeline</span></summary><div class="fold-body"><span class="lang-zh">测试集生成 → 检索与生成 → 输出标注 → RAGAS 打分。分层抽样保证跨章节与具体数字场景不被单章节题淹没；分数只用于定位瓶颈，不外推到全部制度文件。</span><span class="lang-en">Test-set generation → retrieval and generation → output annotation → RAGAS scoring. Stratified sampling keeps cross-section and numeric cases from being swamped by single-section questions; scores locate bottlenecks and are not extrapolated to all policy documents.</span></div></details><div class="section-media"><img src="../../assets/img/12-ent-rag-arch.png" alt="图 · 架构图"></div></section><section id="result"><h3><span class="lang-zh">量化成果</span><span class="lang-en">Results</span></h3><p><span class="lang-zh">118 题分层测试集上忠实度 0.864，答案正确度 0.652。两者的落差说明生成环节大体守住了原文，瓶颈在检索召回——优化切分与混合检索，而不是急着换大模型。</span><span class="lang-en">On the 118-question stratified set, faithfulness reached 0.864 while answer correctness was 0.652. The gap suggests generation mostly stays within the sources and the bottleneck is retrieval recall: improve chunking and hybrid retrieval before swapping the model.</span></p><div class="section-media"><img src="../../assets/img/27-ent-rag-metrics.svg" alt="图 · 两项指标对照"></div></section><section id="boundary"><h3><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></h3><p><span class="lang-zh">结果只适用于这份脱敏测试集与客户授权范围内的数据；跨章节引用仍会漏召回。公开页面不展示客户名称、内部路径或任何凭据。</span><span class="lang-en">Results apply only to this de-identified test set and data within the client’s authorisation; cross-section references are still missed. The public page shows no client names, internal paths or credentials.</span></p></section>
+      <section id="cta">
+        <h3><span class="lang-zh">下一步</span><span class="lang-en">Next steps</span></h3>
+        <div class="cta-line"><a class="text-btn" href="../../contact/index.html"><span class="lang-zh">下载简历 ↗</span><span class="lang-en">Download CV ↗</span></a><a class="text-btn secondary" href="mailto:xinyangsally@163.com"><span class="lang-zh">邮件联系</span><span class="lang-en">Email me</span></a><a class="text-btn secondary" href="../../projects/index.html"><span class="lang-zh">看项目总览 →</span><span class="lang-en">See all projects →</span></a></div>
+      </section>
+    </div>
+
+    <aside class="detail-side" aria-label="Project at a glance / 项目速览">
+      <div class="side-block">
+        <h3><span class="lang-zh">项目速览</span><span class="lang-en">Project at a glance</span></h3>
+        <div class="side-kv">
+          <div><span class="k"><span class="lang-zh">角色</span><span class="lang-en">Role</span></span><div class="v"><span class="lang-zh">实习；独立负责知识库落地与评测体系从 0 到 1</span><span class="lang-en">Internship; independently built the knowledge base and evaluation pipeline</span></div><div class="b"><span class="lang-zh">客户名与密钥均不公开</span><span class="lang-en">No client names or secrets disclosed</span></div></div>
+          <div><span class="k"><span class="lang-zh">状态</span><span class="lang-en">Status</span></span><div class="v"><span class="lang-zh">实习项目</span><span class="lang-en">Internship project</span></div><div class="b"><span class="lang-zh">slug：03-enterprise-rag</span><span class="lang-en">slug: 03-enterprise-rag</span></div></div>
+        </div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">技术栈</span><span class="lang-en">Tech stack</span></h3>
+        <p><span class="lang-zh">RAGFlow · DeepDoc · 条款切分 · 引用锚点 · RAGAS · 混合检索</span><span class="lang-en">RAGFlow · DeepDoc · clause chunking · citation anchors · RAGAS · hybrid retrieval</span></p>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">量化成果</span><span class="lang-en">Numbers and scope</span></h3>
+        <div class="side-kv"><div><span class="k"><span class="lang-zh">忠实度</span><span class="lang-en">Faithfulness</span></span><div class="v mono"><span class="lang-zh">0.864</span><span class="lang-en">0.864</span></div><div class="b"><span class="lang-zh">118 题分层测试集</span><span class="lang-en">118-question stratified set</span></div></div><div><span class="k"><span class="lang-zh">答案正确度</span><span class="lang-en">Answer correctness</span></span><div class="v mono"><span class="lang-zh">0.652</span><span class="lang-en">0.652</span></div><div class="b"><span class="lang-zh">瓶颈在检索召回</span><span class="lang-en">Bottleneck is retrieval recall</span></div></div></div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">本页导航</span><span class="lang-en">On this page</span></h3>
+        <nav class="anchor-nav" aria-label="Anchors / 锚点"><a href="#role"><span class="lang-zh">角色</span><span class="lang-en">Role</span></a><a href="#problem"><span class="lang-zh">问题</span><span class="lang-en">Problem</span></a><a href="#method"><span class="lang-zh">方法</span><span class="lang-en">Method</span></a><a href="#result"><span class="lang-zh">成果</span><span class="lang-en">Results</span></a><a href="#boundary"><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></a></nav>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="prevnext" aria-label="Same-section navigation / 同栏目导航"><a href="../../projects/04-dentalgpt/index.html"><span class="lang-zh">下一个项目 · 04 DentalGPT →</span><span class="lang-en">Next project · 04 DentalGPT →</span></a></nav>
+
+</main>
+<footer class="footer">
+  <span class="lang-zh">© 2026 王欣阳 · 最后更新 2026-12 · PaperMod-Academic 风格 ·</span><span class="lang-en">© 2026 Xinyang Wang · Last updated 2026-12 · PaperMod-Academic style ·</span>
+  <a href="https://xinyangsally.github.io" target="_blank" rel="noopener noreferrer">xinyangsally.github.io</a> · <a href="mailto:xinyangsally@163.com">xinyangsally@163.com</a>
+</footer>
+</body>
+</html>

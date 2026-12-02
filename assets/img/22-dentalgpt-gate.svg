@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="640" height="300" fill="#ffffff"/>
+  <text x="16" y="30" font-size="16" font-weight="700" fill="#111">自适应检索门控：先探路，再决定要不要查库</text>
+
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5a6b7d"/>
+    </marker>
+  </defs>
+
+  <!-- 节点 A -->
+  <rect x="16" y="112" width="108" height="66" rx="6" fill="#f4f7fb" stroke="#c9d6e4"/>
+  <text x="70" y="140" font-size="14" fill="#333" text-anchor="middle">用户问题</text>
+  <text x="70" y="160" font-size="12" fill="#888" text-anchor="middle">牙科考题</text>
+
+  <line x1="128" y1="145" x2="152" y2="145" stroke="#5a6b7d" stroke-width="1.6" marker-end="url(#g)"/>
+
+  <!-- 节点 B -->
+  <rect x="156" y="112" width="132" height="66" rx="6" fill="#f4f7fb" stroke="#c9d6e4"/>
+  <text x="222" y="140" font-size="14" fill="#333" text-anchor="middle">裸生成 20 token</text>
+  <text x="222" y="160" font-size="12" fill="#888" text-anchor="middle">不带检索</text>
+
+  <line x1="292" y1="145" x2="316" y2="145" stroke="#5a6b7d" stroke-width="1.6" marker-end="url(#g)"/>
+
+  <!-- 节点 C -->
+  <rect x="320" y="112" width="118" height="66" rx="6" fill="#fff4e6" stroke="#c97713"/>
+  <text x="379" y="140" font-size="14" font-weight="700" fill="#8a5206" text-anchor="middle">U_mar 判阈值</text>
+  <text x="379" y="160" font-size="12" fill="#9a7c58" text-anchor="middle">top-1 / top-2 间隔</text>
+
+  <!-- 分叉 -->
+  <path d="M442 145 H466 V80 H474" stroke="#5a6b7d" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+  <path d="M442 145 H466 V212 H474" stroke="#5a6b7d" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+
+  <!-- 上支 -->
+  <rect x="478" y="52" width="148" height="56" rx="6" fill="#2f7fc1"/>
+  <text x="552" y="76" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">不确定 → 检索</text>
+  <text x="552" y="96" font-size="12" fill="#dbe9f6" text-anchor="middle">先查知识库再作答</text>
+
+  <!-- 下支 -->
+  <rect x="478" y="184" width="148" height="56" rx="6" fill="#c97713"/>
+  <text x="552" y="208" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">确定 → 直答</text>
+  <text x="552" y="228" font-size="12" fill="#f7e2c6" text-anchor="middle">省掉一次检索</text>
+
+  <text x="16" y="272" font-size="12.5" fill="#666">同一套模型与解码参数下，只有 26.8% 的问题真正触发检索。</text>
+  <text x="16" y="290" font-size="12.5" fill="#888">门控不训练新参数，阈值在验证集上定，因此叫「免训练门控」。</text>
+</svg>

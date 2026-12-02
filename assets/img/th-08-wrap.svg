@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 248" width="372" height="248" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="372" height="248" fill="#eaefe6"/>
+  <defs>
+    <marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5d7d52"/>
+    </marker>
+  </defs>
+
+  <!-- 浏览器里检测到法律文档 -->
+  <rect x="16" y="36" width="150" height="118" rx="10" fill="#ffffff" stroke="#c4d3bb"/>
+  <rect x="16" y="36" width="150" height="22" rx="10" fill="#f0f4ec"/>
+  <rect x="16" y="46" width="150" height="12" fill="#f0f4ec"/>
+  <circle cx="30" cy="47" r="3.5" fill="#5d7d52"/>
+  <circle cx="42" cy="47" r="3.5" fill="#bccdb2"/>
+  <circle cx="54" cy="47" r="3.5" fill="#bccdb2"/>
+  <g fill="#dde8d6">
+    <rect x="30" y="70" width="110" height="6" rx="3"/>
+    <rect x="30" y="84" width="88" height="6" rx="3"/>
+  </g>
+  <rect x="26" y="100" width="130" height="40" rx="6" fill="#f6f9f3" stroke="#c97713" stroke-width="2"/>
+  <g fill="#e8d6b8">
+    <rect x="36" y="110" width="70" height="6" rx="3"/>
+    <rect x="36" y="124" width="96" height="6" rx="3"/>
+  </g>
+
+  <line x1="170" y1="95" x2="196" y2="95" stroke="#5d7d52" stroke-width="2" marker-end="url(#a8)"/>
+
+  <!-- NLP 处理 -->
+  <rect x="200" y="56" width="70" height="78" rx="14" fill="#5d7d52"/>
+  <circle cx="235" cy="86" r="13" fill="#ffffff" opacity=".9"/>
+  <path d="M231 86 h8 M235 82 v8" stroke="#5d7d52" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="219" y="108" width="32" height="6" rx="3" fill="#ffffff" opacity=".8"/>
+
+  <line x1="274" y1="95" x2="300" y2="95" stroke="#5d7d52" stroke-width="2" marker-end="url(#a8)"/>
+
+  <!-- 归档入库 -->
+  <ellipse cx="330" cy="58" rx="30" ry="11" fill="#9dbb8f"/>
+  <rect x="300" y="58" width="60" height="76" fill="#b8cfad"/>
+  <ellipse cx="330" cy="134" rx="30" ry="11" fill="#9dbb8f"/>
+  <ellipse cx="330" cy="58" rx="30" ry="11" fill="#7fa46e"/>
+  <ellipse cx="330" cy="58" rx="17" ry="6" fill="#5d7d52"/>
+  <g fill="#ffffff" opacity=".6">
+    <rect x="311" y="80" width="38" height="5" rx="2.5"/>
+    <rect x="311" y="94" width="26" height="5" rx="2.5"/>
+    <rect x="311" y="108" width="38" height="5" rx="2.5"/>
+  </g>
+
+  <!-- 摘要报告 -->
+  <rect x="200" y="160" width="156" height="70" rx="9" fill="#ffffff" stroke="#c4d3bb"/>
+  <rect x="212" y="172" width="60" height="7" rx="3" fill="#5d7d52"/>
+  <g fill="#dde8d6">
+    <rect x="212" y="190" width="130" height="6" rx="3"/>
+    <rect x="212" y="204" width="100" height="6" rx="3"/>
+    <rect x="212" y="218" width="118" height="6" rx="3"/>
+  </g>
+  <path d="M330 148 V156" stroke="#5d7d52" stroke-width="2" marker-end="url(#a8)"/>
+</svg>

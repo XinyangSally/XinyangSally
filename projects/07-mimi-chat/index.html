@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="07 Mimi Chat · 项目详情" data-en="07 Mimi Chat · Project">07 Mimi Chat · 项目详情</title>
+<meta name="description" data-zh="07 Mimi Chat项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。" data-en="Project detail for 07 Mimi Chat: role, problem, method, outcome and boundary, plus tech stack, figures with captions, honest scoping and same-section navigation." content="07 Mimi Chat项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html" title="回到首页 / Back to home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
+    </a>
+    <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    <div class="nav-tools">
+      <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
+        <button type="button" class="on" data-lang="zh" aria-pressed="true">中</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+      <a class="nav-cta" href="../../contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
+    </div>
+    <details class="nav-mobile">
+      <summary aria-label="展开导航菜单 / Open navigation menu"><span class="lang-zh">菜单 ☰</span><span class="lang-en">Menu ☰</span></summary>
+      <nav class="nav-menu" aria-label="移动端导航 / Mobile navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap-wide">
+<nav class="crumb" aria-label="Breadcrumb / 面包屑"><a href="../../index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a><span>›</span><a href="../../projects/index.html">Projects</a><span>›</span><span class="lang-zh">07 Mimi Chat</span><span class="lang-en">07 Mimi Chat</span></nav>
+<div class="page-head"><h1><span class="lang-zh">Mimi Chat：一个人从前端写到部署的多模型工作台。</span><span class="lang-en">Mimi Chat: a multi-model workbench built front to back by one person.</span></h1><p class="lead"><span class="lang-zh">个人项目 <span class="slug">07-mimi-chat</span> · 独立全栈开发，讲工程闭环，不报效果数字。</span><span class="lang-en">Personal project <span class="slug">07-mimi-chat</span> · full-stack development by me; engineering loop only, with no effect metrics.</span></p></div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section id="role"><h3><span class="lang-zh">角色与澄清</span><span class="lang-en">Role and clarification</span></h3><p><span class="lang-zh">个人项目，独立全栈开发：前端、后端、部署与文档都由我完成。已接入的 20+ 个模型是功能计数，不声称任何效果提升；页面没有 benchmark。</span><span class="lang-en">A personal project developed full-stack by me: frontend, backend, deployment and documentation. The 20+ integrated models are a feature count, not a claim of improved performance; there is no benchmark on this page.</span></p></section><section id="problem"><h3><span class="lang-zh">问题</span><span class="lang-en">Problem</span></h3><p><span class="lang-zh">不同模型供应商的接口、流式协议与计费方式都不一样；想在同一个工作台里切换模型、带文档提问，还要把回答里的依据写回 PDF，工程上要处理四类状态。</span><span class="lang-en">Providers differ in APIs, streaming protocols and billing. Switching models in one workbench, asking questions over documents and writing evidence back into a PDF creates four distinct engineering problems.</span></p><div class="section-media"><img src="../../assets/img/07-mimi-ui.png" alt="图 · 工作台界面"></div></section><section id="method"><h3><span class="lang-zh">方法</span><span class="lang-en">Method</span></h3><p><span class="lang-zh">20+ 模型（Gemini / GPT / Claude / DeepSeek / Qwen / GLM 等）用声明式 model_card 统一路由；流式状态机由 stream_id + 生成器 + 取消位组成，SSE 在下一个 chunk 断开；文档走 OCR → 切块 → ChromaDB → 重排编号注入；高亮按坐标反算导出带标注 PDF。</span><span class="lang-en">A declarative model_card routes across 20+ models including Gemini, GPT, Claude, DeepSeek, Qwen and GLM. A streaming state machine combines stream_id, generator and a cancel flag so SSE stops at the next chunk. Documents go through OCR → chunking → ChromaDB → reranked numbered injection; highlights are mapped back to PDF coordinates for annotated export.</span></p><details class="fold"><summary><span class="lang-zh">看工程取舍</span><span class="lang-en">See engineering trade-offs</span></summary><div class="fold-body"><span class="lang-zh">统一配置省去重复胶水代码，但 provider 差异仍需适配层；单机部署让状态管理简单，却限制了并发；重做会用 FastAPI + async 替换同步路径。以上是取舍说明，不是性能结论。</span><span class="lang-en">Unified configuration removes repeated glue code but still needs an adapter layer for provider differences. Single-machine deployment simplifies state management while limiting concurrency; a rewrite would use FastAPI + async for the synchronous paths. These are trade-offs, not performance claims.</span></div></details><div class="section-media"><img src="../../assets/img/09-mimi-demo.gif" alt="Mimi Chat 论文分析演示：左侧论文原文，右侧结构化拆解" loading="lazy"></div></section><section id="result"><h3><span class="lang-zh">成果</span><span class="lang-en">Outcome</span></h3><p><span class="lang-zh">交付的是一条完整闭环：统一路由、可取消的流式输出、带引用的文档问答、PDF 高亮回写。这里只描述能力是否打通，不报准确率、延迟或用户数。</span><span class="lang-en">The outcome is one complete loop: unified routing, cancellable streaming, cited document QA and PDF highlight write-back. I describe which capabilities work end to end, and report no accuracy, latency or user counts.</span></p><div class="section-media"><img src="../../assets/img/25-mimi-loop.svg" alt="图 · 能力闭环示意"></div></section><section id="boundary"><h3><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></h3><p><span class="lang-zh">无系统评测、单机部署、公开仓库待确认清理后才能放外链。不把功能数量写成效果指标，也不把「能跑通」写成「效果优于某基线」。</span><span class="lang-en">No systematic evaluation, single-machine deployment, and repository links only after confirming a cleaned public repo. Feature counts are not effect metrics, and "it runs" is not written as "better than a baseline".</span></p></section>
+      <section id="cta">
+        <h3><span class="lang-zh">下一步</span><span class="lang-en">Next steps</span></h3>
+        <div class="cta-line"><a class="text-btn" href="../../contact/index.html"><span class="lang-zh">下载简历 ↗</span><span class="lang-en">Download CV ↗</span></a><a class="text-btn secondary" href="mailto:xinyangsally@163.com"><span class="lang-zh">邮件联系</span><span class="lang-en">Email me</span></a><a class="text-btn secondary" href="../../projects/index.html"><span class="lang-zh">看项目总览 →</span><span class="lang-en">See all projects →</span></a></div>
+      </section>
+    </div>
+
+    <aside class="detail-side" aria-label="Project at a glance / 项目速览">
+      <div class="side-block">
+        <h3><span class="lang-zh">项目速览</span><span class="lang-en">Project at a glance</span></h3>
+        <div class="side-kv">
+          <div><span class="k"><span class="lang-zh">角色</span><span class="lang-en">Role</span></span><div class="v"><span class="lang-zh">个人项目；独立全栈开发</span><span class="lang-en">Personal project; full-stack development by me</span></div><div class="b"><span class="lang-zh">无系统评测，不报告效果数字</span><span class="lang-en">No systematic evaluation; no effect metrics reported</span></div></div>
+          <div><span class="k"><span class="lang-zh">状态</span><span class="lang-en">Status</span></span><div class="v"><span class="lang-zh">个人项目</span><span class="lang-en">Personal project</span></div><div class="b"><span class="lang-zh">slug：07-mimi-chat</span><span class="lang-en">slug: 07-mimi-chat</span></div></div>
+        </div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">技术栈</span><span class="lang-en">Tech stack</span></h3>
+        <p><span class="lang-zh">React · SSE · model_card 路由 · ChromaDB · OCR · PDF 坐标回写</span><span class="lang-en">React · SSE · model_card routing · ChromaDB · OCR · PDF coordinate write-back</span></p>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">量化成果</span><span class="lang-en">Numbers and scope</span></h3>
+        <div class="side-kv"><div><span class="k"><span class="lang-zh">已接入模型</span><span class="lang-en">Integrated models</span></span><div class="v mono"><span class="lang-zh">20+</span><span class="lang-en">20+</span></div><div class="b"><span class="lang-zh">功能计数，非效果指标</span><span class="lang-en">Feature count, not a performance metric</span></div></div><div><span class="k"><span class="lang-zh">能力闭环</span><span class="lang-en">Capability loop</span></span><div class="v mono"><span class="lang-zh">4 项</span><span class="lang-en">4</span></div><div class="b"><span class="lang-zh">路由 / 流式 / RAG / PDF 回写</span><span class="lang-en">Routing / streaming / RAG / PDF write-back</span></div></div></div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">本页导航</span><span class="lang-en">On this page</span></h3>
+        <nav class="anchor-nav" aria-label="Anchors / 锚点"><a href="#role"><span class="lang-zh">角色</span><span class="lang-en">Role</span></a><a href="#problem"><span class="lang-zh">问题</span><span class="lang-en">Problem</span></a><a href="#method"><span class="lang-zh">方法</span><span class="lang-en">Method</span></a><a href="#result"><span class="lang-zh">成果</span><span class="lang-en">Results</span></a><a href="#boundary"><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></a></nav>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="prevnext" aria-label="Same-section navigation / 同栏目导航"><a href="../../projects/06-biomed-rag/index.html"><span class="lang-zh">← 上一个项目 · 06 BioMed-RAG</span><span class="lang-en">← Previous project · 06 BioMed-RAG</span></a><a href="../../projects/08-wrap/index.html"><span class="lang-zh">下一个项目 · 08 WRAP →</span><span class="lang-en">Next project · 08 WRAP →</span></a></nav>
+
+</main>
+<footer class="footer">
+  <span class="lang-zh">© 2026 王欣阳 · 最后更新 2026-12 · PaperMod-Academic 风格 ·</span><span class="lang-en">© 2026 Xinyang Wang · Last updated 2026-12 · PaperMod-Academic style ·</span>
+  <a href="https://xinyangsally.github.io" target="_blank" rel="noopener noreferrer">xinyangsally.github.io</a> · <a href="mailto:xinyangsally@163.com">xinyangsally@163.com</a>
+</footer>
+</body>
+</html>

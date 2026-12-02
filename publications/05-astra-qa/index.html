@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="05 ASTRA-QA · 论文详情" data-en="05 ASTRA-QA · Paper">05 ASTRA-QA · 论文详情</title>
+<meta name="description" data-zh="05 ASTRA-QA的图文详情：按问题、设计、结果与边界分段讲解，图位写清放什么与建议尺寸，作者位次与投稿状态逐项标注，并可沿同栏目相邻页面继续阅读。" data-en="Figure-led detail page for 05 ASTRA-QA: problem, design, results and boundaries explained in turn, with image placeholders, author position and publication status stated explicitly." content="05 ASTRA-QA的图文详情：按问题、设计、结果与边界分段讲解，图位写清放什么与建议尺寸，作者位次与投稿状态逐项标注，并可沿同栏目相邻页面继续阅读。">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html" title="回到首页 / Back to home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
+    </a>
+    <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html" aria-current="page"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    <div class="nav-tools">
+      <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
+        <button type="button" class="on" data-lang="zh" aria-pressed="true">中</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+      <a class="nav-cta" href="../../contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
+    </div>
+    <details class="nav-mobile">
+      <summary aria-label="展开导航菜单 / Open navigation menu"><span class="lang-zh">菜单 ☰</span><span class="lang-en">Menu ☰</span></summary>
+      <nav class="nav-menu" aria-label="移动端导航 / Mobile navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html" aria-current="page"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb" aria-label="Breadcrumb / 面包屑"><a href="../../index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a><span>›</span><a href="../../publications/index.html">Publications</a><span>›</span><span class="lang-zh">05 ASTRA-QA</span><span class="lang-en">05 ASTRA-QA</span></nav>
+<div class="page-head"><h1><span class="lang-zh">ASTRA-QA：把「答得全」和「不乱说」拆成两把尺子。</span><span class="lang-en">ASTRA-QA: separating coverage from faithfulness with two rulers.</span></h1><p class="lead"><span class="lang-zh">ASTRA-QA: A Benchmark for Abstract Question Answering over Documents <span class="slug">05-astra-qa</span></span><span class="lang-en">ASTRA-QA: A Benchmark for Abstract Question Answering over Documents <span class="slug">05-astra-qa</span></span></p><p class="status-line"><span class="lang-zh">第三作者 · <span class="chip blue">AAAI Accepted</span> · 本人负责五种基线方法的输出标注与指标口径核对。</span><span class="lang-en">Third author · <span class="chip blue">AAAI Accepted</span> · I annotated outputs for five baselines and checked metric definitions.</span></p></div>
+
+  <div class="fig-list">
+    <div class="fig-block">
+      <figure>
+        <div class="figure-media has-img"><img src="../../assets/img/13-astra-flow.png" alt="ASTRA-QA 基准构建与评测流程图"></div>
+        <figcaption><span class="lang-zh"><b>图 1</b> · 文档 → 抽象问题生成 → 应覆盖主题集与幻觉集标注 → 覆盖度与幻觉分别打分。</span><span class="lang-en"><b>Fig. 1</b> · Documents → abstract question generation → required-topic and hallucination annotation → coverage and hallucination scored separately.</span></figcaption>
+      </figure>
+    </div><div class="explain-block"><div class="point"><h3><span class="lang-zh">01 · 问题：现有指标量不出「答得全」</span><span class="lang-en">01 · Problem: existing metrics cannot measure coverage</span></h3><p><span class="lang-zh">用户要的是综述、对比、时间线，答案不在单一段落；ROUGE 类相似度会给「流畅但不全」高分，LLM 对战成本高且不可复现。需要一个能同时衡量覆盖度与幻觉的基准。</span><span class="lang-en">Users ask for surveys, comparisons and timelines whose answers are not in one paragraph. ROUGE-like similarity rewards fluent but incomplete answers, while LLM-as-judge is costly and hard to reproduce. A benchmark needs to measure coverage and hallucination together.</span></p></div></div><div class="fig-block">
+      <figure>
+        <div class="figure-media has-img"><img src="../../assets/img/14-astra-results.png" alt="三部分结果：胜率热力图、方法指标表与相对成本柱状图"></div>
+        <figcaption><span class="lang-zh"><b>图 2</b> · 左：两两胜率矩阵；中：T-F1、主题命中率与响应级幻觉；右：相对时间与 token 成本。</span><span class="lang-en"><b>Fig. 2</b> · Left: pairwise win-rate matrix; middle: T-F1, topic hit rate and response-level hallucination; right: relative time and token cost.</span></figcaption>
+      </figure>
+    </div><div class="explain-block"><div class="point"><h3><span class="lang-zh">02 · 设计：四元组 + 双维指标</span><span class="lang-en">02 · Design: tuple plus two-dimensional metrics</span></h3><p><span class="lang-zh">869 条 QA、2,095 篇文档，5 类问题 × 3 个检索范围。每个问题配一个应覆盖主题集（衡量覆盖）和一个相关但无支持的幻觉集（衡量幻觉），两件事分开记分，而不是压成一个总分。</span><span class="lang-en">869 QA pairs over 2,095 documents, with 5 question types × 3 retrieval scopes. Each question has a required-topic set for coverage and a relevant-but-unsupported hallucination set for faithfulness, scored separately instead of collapsed into one number.</span></p></div><div class="point"><h3><span class="lang-zh">03 · 结果：覆盖与幻觉此消彼长</span><span class="lang-en">03 · Results: coverage and hallucination trade off</span></h3><p><span class="lang-zh">横评五种 RAG 方法：RAPTOR T-F1 62.8 / 响应级幻觉 20.0，HippoRAG 61.7 / 35.5，LGraphRAG 55.6 / 16.3，HyLightRAG 40.8 / 13.8，KET-RAG 37.7 / 2.1。覆盖度高的方法幻觉也高，没有免费午餐——这正是双维指标要暴露的现象。</span><span class="lang-en">Five RAG methods were compared: RAPTOR T-F1 62.8 / response-level hallucination 20.0, HippoRAG 61.7 / 35.5, LGraphRAG 55.6 / 16.3, HyLightRAG 40.8 / 13.8 and KET-RAG 37.7 / 2.1. Higher coverage comes with more hallucination; there is no free lunch, and this is exactly what two-dimensional metrics reveal.</span></p></div></div><div class="fig-block">
+      <figure>
+        <div class="figure-media has-img"><img src="../../assets/img/26-astra-quadrant.svg" alt="覆盖度与不编造程度的二维象限示意图"></div>
+        <figcaption><span class="lang-zh"><b>图 3</b> · 横轴 T-F1、纵轴 1 − 幻觉率。合成单一总分会把「又全又乱」和「保守但准确」压成同一个分数，两个轴才能定位失败原因。</span><span class="lang-en"><b>Fig. 3</b> · T-F1 on the x-axis and 1 − hallucination rate on the y-axis. A single composite score flattens "complete but unfaithful" and "conservative but accurate" into the same number; two axes locate the failure mode.</span></figcaption>
+      </figure>
+    </div><div class="explain-block"><div class="point"><h3><span class="lang-zh">04 · 我的位置</span><span class="lang-en">04 · My role</span></h3><p><span class="lang-zh">第三作者，完成五种方法的输出标注与判分口径记录，保证论文里的数字可复现。论文状态为 AAAI Accepted。</span><span class="lang-en">Third author. I annotated outputs for five methods and documented scoring definitions so the reported numbers remain reproducible. The paper is AAAI Accepted.</span></p></div></div>
+  </div>
+
+  <details class="fold">
+    <summary><span class="lang-zh">看指标定义（四元组与五个指标）</span><span class="lang-en">See metric definitions (tuple and five metrics)</span></summary>
+    <div class="fold-body"><span class="lang-zh">四元组 (Q, A, H, M) = 抽象问题 / 应覆盖主题集 / 幻觉集 / 证据与元数据。判分分两路：主题集算覆盖（T-F1），幻觉集算响应级幻觉（H_resp）。具体五个指标的公式以论文正文为准，按原文逐条填入，不自行换算。</span><span class="lang-en">The tuple (Q, A, H, M) is question / required-topic set / hallucination set / evidence and metadata. Scoring has two tracks: the topic set gives coverage (T-F1) and the hallucination set gives response-level hallucination (H_resp). The five metric formulas follow the paper verbatim and are not recomputed here.</span></div>
+  </details>
+
+  <section class="sec" aria-labelledby="links-title">
+    <div class="sec-title"><h2 id="links-title"><span class="lang-zh">状态与链接</span><span class="lang-en">Status and links</span></h2><span class="lang-zh aside"><a href="../../publications/index.html">[Full List]</a></span><span class="lang-en aside"><a href="../../publications/index.html">[Full List]</a></span></div>
+    <div class="rows"><div class="row"><div class="date"><span class="lang-zh">状态</span><span class="lang-en">Status</span></div><div class="content"><span class="lang-zh"><span class="chip blue">AAAI Accepted</span></span><span class="lang-en"><span class="chip blue">AAAI Accepted</span></span></div></div><div class="row"><div class="date"><span class="lang-zh">外链</span><span class="lang-en">Links</span></div><div class="content"><span class="lang-zh"><a href="https://github.com/XinyangSally/astra-benchmark" target="_blank" rel="noopener noreferrer">[GitHub · astra-benchmark ↗]</a></span><span class="lang-en"><a href="https://github.com/XinyangSally/astra-benchmark" target="_blank" rel="noopener noreferrer">[GitHub · astra-benchmark ↗]</a></span></div></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="cta-title">
+    <div class="sec-title"><h2 id="cta-title"><span class="lang-zh">下一步</span><span class="lang-en">Next steps</span></h2></div>
+    <div class="cta-line"><a class="text-btn" href="../../contact/index.html"><span class="lang-zh">下载简历 ↗</span><span class="lang-en">Download CV ↗</span></a><a class="text-btn secondary" href="mailto:xinyangsally@163.com"><span class="lang-zh">邮件联系</span><span class="lang-en">Email me</span></a><a class="text-btn secondary" href="../../projects/index.html"><span class="lang-zh">看项目（5 个） →</span><span class="lang-en">See projects (5) →</span></a></div>
+  </section>
+
+  <nav class="prevnext" aria-label="Same-section navigation / 同栏目导航"><a href="../../publications/02-fakenews-scaffolding/index.html"><span class="lang-zh">← 上一篇 · 02 假新闻辨别</span><span class="lang-en">← Previous · 02 Fake-news judgement</span></a></nav>
+
+</main>
+<footer class="footer">
+  <span class="lang-zh">© 2026 王欣阳 · 最后更新 2026-12 · PaperMod-Academic 风格 ·</span><span class="lang-en">© 2026 Xinyang Wang · Last updated 2026-12 · PaperMod-Academic style ·</span>
+  <a href="https://xinyangsally.github.io" target="_blank" rel="noopener noreferrer">xinyangsally.github.io</a> · <a href="mailto:xinyangsally@163.com">xinyangsally@163.com</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="08 WRAP · 项目详情" data-en="08 WRAP · Project">08 WRAP · 项目详情</title>
+<meta name="description" data-zh="08 WRAP项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。" data-en="Project detail for 08 WRAP: role, problem, method, outcome and boundary, plus tech stack, figures with captions, honest scoping and same-section navigation." content="08 WRAP项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html" title="回到首页 / Back to home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
+    </a>
+    <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    <div class="nav-tools">
+      <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
+        <button type="button" class="on" data-lang="zh" aria-pressed="true">中</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+      <a class="nav-cta" href="../../contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
+    </div>
+    <details class="nav-mobile">
+      <summary aria-label="展开导航菜单 / Open navigation menu"><span class="lang-zh">菜单 ☰</span><span class="lang-en">Menu ☰</span></summary>
+      <nav class="nav-menu" aria-label="移动端导航 / Mobile navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap-wide">
+<nav class="crumb" aria-label="Breadcrumb / 面包屑"><a href="../../index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a><span>›</span><a href="../../projects/index.html">Projects</a><span>›</span><span class="lang-zh">08 WRAP</span><span class="lang-en">08 WRAP</span></nav>
+<div class="page-head"><h1><span class="lang-zh">WRAP：从网页上发现法律文档，到把摘要报告存进库。</span><span class="lang-en">WRAP: discover legal documents on the web, then store their summaries.</span></h1><p class="lead"><span class="lang-zh">犹他大学 2024 秋 Capstone · 4 人团队 <span class="slug">08-wrap</span> · 本人为贡献者之一，负责模块待用户确认。</span><span class="lang-en">University of Utah capstone, autumn 2024 · four-person team <span class="slug">08-wrap</span> · I was one contributor, with my exact module still to be confirmed.</span></p></div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section id="role"><h3><span class="lang-zh">角色与澄清</span><span class="lang-en">Role and clarification</span></h3><p><span class="lang-zh">犹他大学 2024 秋 Capstone，4 人团队，本人为贡献者之一。现有材料只记录贡献者名单，不记录分工，因此本人负责模块待用户确认；不把扩展、NLP 后端或 Web 端任一整块写成个人产出。</span><span class="lang-en">University of Utah capstone, autumn 2024, with a four-person team; I was one contributor. Source material lists contributors but not responsibilities, so my exact module remains to be confirmed. I do not claim the extension, NLP backend or web app as an individual deliverable.</span></p></section><section id="problem"><h3><span class="lang-zh">问题</span><span class="lang-en">Problem</span></h3><p><span class="lang-zh">服务条款、隐私政策、合同与 Cookie 政策散落各站，篇幅长、术语多，关键时刻找不到也读不懂。</span><span class="lang-en">Terms of service, privacy policies, contracts and cookie policies are scattered across sites, long and full of jargon, hard to locate or understand when they matter.</span></p><div class="section-media"><img src="../../assets/img/17-wrap-stack.png" alt="图 · 三组件的技术栈"></div></section><section id="method"><h3><span class="lang-zh">方法</span><span class="lang-en">Method</span></h3><p><span class="lang-zh">Chrome 扩展（manifest V3）用 DOM 关键词检测法律文档，支持自动 / 手动扫描、手动上传、类型开关、状态色提示与问题反馈；检测到后报告自动入库并推送通知。NLP 后端以 Flask 在 5000 端口提供分类、关键信息抽取与摘要，PyTorch / Transformers 在 CUDA 上加速，并配分类器、摘要与 PDF 测试。Web 端用 React 18 + MUI 集中管理文档库，提供搜索、图表、PDF 导出与 Socket.IO 实时更新。</span><span class="lang-en">A Chrome extension (manifest V3) detects legal documents by DOM keywords, with automatic and manual scans, uploads, type toggles, status colours and a problem-report path; detected reports are archived and trigger notifications. The NLP backend serves classification, key-information extraction and summarisation from Flask on port 5000, accelerated by PyTorch / Transformers on CUDA with classifier, summary and PDF tests. The web app uses React 18 + MUI for a document library with search, charts, PDF export and Socket.IO updates.</span></p><details class="fold"><summary><span class="lang-zh">看运行门槛</span><span class="lang-en">See the runtime requirements</span></summary><div class="fold-body"><span class="lang-zh">需要 Node.js、MongoDB、Python 3.8+、CUDA 与 NVIDIA GPU（模型文件留 5GB 空间），多服务本地协同启动；不写成开箱即用。</span><span class="lang-en">Requires Node.js, MongoDB, Python 3.8+, CUDA with an NVIDIA GPU and about 5GB for model files; several services must be started locally together, so it is not described as ready out of the box.</span></div></details><div class="section-media"><img src="../../assets/img/10-wrap-detect.png" alt="图 · 扩展检测截图"></div></section><section id="result"><h3><span class="lang-zh">成果</span><span class="lang-en">Outcome</span></h3><p><span class="lang-zh">三块组件形成「发现 → 分析 → 归档 → 查阅」闭环：浏览器里发现文档，后端生成结构化摘要，Web 端集中归档查阅。项目采用 MIT License。</span><span class="lang-en">The three components form a discover → analyse → archive → consult loop: documents are found in the browser, summarised structurally by the backend and archived in the web app. The project uses the MIT License.</span></p><div class="section-media"><img src="../../assets/img/11-wrap-report.png" alt="WRAP 报告页：摘要、条款分区与风险评分"></div></section><section id="boundary"><h3><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></h3><p><span class="lang-zh">README 只列功能，没有 benchmark、消融或用户实验，页面不报准确率与延迟。多服务启动门槛高，演示站可用性未核验；代码仓库外链待确认无敏感配置后再放。</span><span class="lang-en">The README lists features but has no benchmark, ablation or user study, so this page reports no accuracy or latency. Multi-service startup is demanding, demo availability is unverified, and repository links will be added only after confirming no sensitive configuration remains.</span></p></section>
+      <section id="cta">
+        <h3><span class="lang-zh">下一步</span><span class="lang-en">Next steps</span></h3>
+        <div class="cta-line"><a class="text-btn" href="../../contact/index.html"><span class="lang-zh">下载简历 ↗</span><span class="lang-en">Download CV ↗</span></a><a class="text-btn secondary" href="mailto:xinyangsally@163.com"><span class="lang-zh">邮件联系</span><span class="lang-en">Email me</span></a><a class="text-btn secondary" href="../../projects/index.html"><span class="lang-zh">看项目总览 →</span><span class="lang-en">See all projects →</span></a></div>
+      </section>
+    </div>
+
+    <aside class="detail-side" aria-label="Project at a glance / 项目速览">
+      <div class="side-block">
+        <h3><span class="lang-zh">项目速览</span><span class="lang-en">Project at a glance</span></h3>
+        <div class="side-kv">
+          <div><span class="k"><span class="lang-zh">角色</span><span class="lang-en">Role</span></span><div class="v"><span class="lang-zh">4 人团队贡献者之一；本人负责模块待用户确认</span><span class="lang-en">One of four contributors; exact module still to be confirmed</span></div><div class="b"><span class="lang-zh">团队协作</span><span class="lang-en">Team collaboration</span></div></div>
+          <div><span class="k"><span class="lang-zh">状态</span><span class="lang-en">Status</span></span><div class="v"><span class="lang-zh">课程 Capstone · MIT License</span><span class="lang-en">Course capstone · MIT License</span></div><div class="b"><span class="lang-zh">slug：08-wrap</span><span class="lang-en">slug: 08-wrap</span></div></div>
+        </div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">技术栈</span><span class="lang-en">Tech stack</span></h3>
+        <p><span class="lang-zh">Chrome MV3 · Flask · PyTorch / Transformers · React 18 + MUI · Node + MongoDB</span><span class="lang-en">Chrome MV3 · Flask · PyTorch / Transformers · React 18 + MUI · Node + MongoDB</span></p>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">量化成果</span><span class="lang-en">Numbers and scope</span></h3>
+        <div class="side-kv"><div><span class="k"><span class="lang-zh">团队规模</span><span class="lang-en">Team size</span></span><div class="v mono"><span class="lang-zh">4 人</span><span class="lang-en">4 people</span></div><div class="b"><span class="lang-zh">本人为贡献者之一</span><span class="lang-en">I was one contributor</span></div></div><div><span class="k"><span class="lang-zh">评测指标</span><span class="lang-en">Evaluation metrics</span></span><div class="v mono"><span class="lang-zh">无</span><span class="lang-en">None</span></div><div class="b"><span class="lang-zh">README 未给出，不报准确率与延迟</span><span class="lang-en">Not in the README; no accuracy or latency reported</span></div></div></div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">本页导航</span><span class="lang-en">On this page</span></h3>
+        <nav class="anchor-nav" aria-label="Anchors / 锚点"><a href="#role"><span class="lang-zh">角色</span><span class="lang-en">Role</span></a><a href="#problem"><span class="lang-zh">问题</span><span class="lang-en">Problem</span></a><a href="#method"><span class="lang-zh">方法</span><span class="lang-en">Method</span></a><a href="#result"><span class="lang-zh">成果</span><span class="lang-en">Results</span></a><a href="#boundary"><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></a></nav>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="prevnext" aria-label="Same-section navigation / 同栏目导航"><a href="../../projects/07-mimi-chat/index.html"><span class="lang-zh">← 上一个项目 · 07 Mimi Chat</span><span class="lang-en">← Previous project · 07 Mimi Chat</span></a></nav>
+
+</main>
+<footer class="footer">
+  <span class="lang-zh">© 2026 王欣阳 · 最后更新 2026-12 · PaperMod-Academic 风格 ·</span><span class="lang-en">© 2026 Xinyang Wang · Last updated 2026-12 · PaperMod-Academic style ·</span>
+  <a href="https://xinyangsally.github.io" target="_blank" rel="noopener noreferrer">xinyangsally.github.io</a> · <a href="mailto:xinyangsally@163.com">xinyangsally@163.com</a>
+</footer>
+</body>
+</html>

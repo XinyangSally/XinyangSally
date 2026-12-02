@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="640" height="380" fill="#ffffff"/>
+  <text x="16" y="30" font-size="16" font-weight="700" fill="#111">评测落在「覆盖」与「克制」两个维度上</text>
+
+  <!-- 坐标轴 -->
+  <line x1="110" y1="316" x2="612" y2="316" stroke="#8a8a8a"/>
+  <line x1="110" y1="316" x2="110" y2="76" stroke="#8a8a8a"/>
+  <line x1="360" y1="76" x2="360" y2="316" stroke="#e4e4e4" stroke-dasharray="4 4"/>
+  <line x1="110" y1="196" x2="612" y2="196" stroke="#e4e4e4" stroke-dasharray="4 4"/>
+
+  <text x="612" y="340" font-size="12.5" fill="#666" text-anchor="end">横轴：答案要点覆盖 T-F1</text>
+  <text x="104" y="70" font-size="12.5" fill="#666" text-anchor="end">纵轴：不编造</text>
+  <text x="104" y="88" font-size="11.5" fill="#999" text-anchor="end">1 − 幻觉率</text>
+
+  <!-- 四象限说明 -->
+  <text x="596" y="106" font-size="13.5" font-weight="700" fill="#1c5fa8" text-anchor="end">既答得全，又不乱说</text>
+  <text x="596" y="126" font-size="12" fill="#7b93a8" text-anchor="end">理想区：两个指标分开计分才落得进来</text>
+
+  <text x="124" y="106" font-size="13.5" font-weight="700" fill="#8a5206">不乱说，但漏要点</text>
+  <text x="124" y="126" font-size="12" fill="#9a8265">过度保守：拒答、只讲一半</text>
+
+  <text x="596" y="286" font-size="13.5" font-weight="700" fill="#b3261e" text-anchor="end">又全又乱：把没支持的内容也算进来</text>
+  <text x="596" y="306" font-size="12" fill="#c0756f" text-anchor="end">只看覆盖率会奖励这种回答</text>
+
+  <text x="124" y="286" font-size="13.5" font-weight="700" fill="#666">既不覆盖也不克制</text>
+
+  <text x="16" y="360" font-size="12.5" fill="#666">这也是不用两两对比（head-to-head）的原因：胜率只给排序，定位不到失败原因。</text>
+</svg>

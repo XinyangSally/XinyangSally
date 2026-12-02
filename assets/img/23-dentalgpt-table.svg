@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" width="640" height="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="640" height="268" fill="#ffffff"/>
+  <text x="16" y="30" font-size="16" font-weight="700" fill="#111">三配置对照：F1 几乎不降，检索砍掉七成</text>
+
+  <!-- 表头 -->
+  <rect x="16" y="46" width="608" height="34" fill="#f2f2f2"/>
+  <text x="30" y="69" font-size="13.5" font-weight="700" fill="#333">配置</text>
+  <text x="292" y="69" font-size="13.5" font-weight="700" fill="#333" text-anchor="middle">F1</text>
+  <text x="404" y="69" font-size="13.5" font-weight="700" fill="#333" text-anchor="middle">检索触发率</text>
+  <text x="548" y="69" font-size="13.5" font-weight="700" fill="#333" text-anchor="middle">增量延迟</text>
+
+  <!-- Base -->
+  <line x1="16" y1="80" x2="624" y2="80" stroke="#e6e6e6"/>
+  <text x="30" y="110" font-size="14" fill="#333">Base（不检索）</text>
+  <text x="292" y="110" font-size="14" fill="#555" text-anchor="middle">58.4</text>
+  <text x="404" y="110" font-size="14" fill="#555" text-anchor="middle">0%</text>
+  <text x="548" y="110" font-size="14" fill="#555" text-anchor="middle">0 ms</text>
+
+  <!-- Always-RAG -->
+  <line x1="16" y1="122" x2="624" y2="122" stroke="#e6e6e6"/>
+  <text x="30" y="152" font-size="14" fill="#333">Always-RAG（每条都查）</text>
+  <text x="292" y="152" font-size="14" fill="#555" text-anchor="middle">73.2</text>
+  <text x="404" y="152" font-size="14" fill="#555" text-anchor="middle">100%</text>
+  <text x="548" y="152" font-size="14" fill="#555" text-anchor="middle">+2,130 ms</text>
+
+  <!-- Adaptive -->
+  <rect x="16" y="164" width="608" height="44" fill="#f2faf4"/>
+  <line x1="16" y1="164" x2="624" y2="164" stroke="#e6e6e6"/>
+  <text x="30" y="193" font-size="14" font-weight="700" fill="#111">Adaptive（门控，本文）</text>
+  <text x="292" y="193" font-size="14" font-weight="700" fill="#111" text-anchor="middle">72.5</text>
+  <text x="404" y="193" font-size="14" font-weight="700" fill="#111" text-anchor="middle">26.8%</text>
+  <text x="548" y="193" font-size="14" font-weight="700" fill="#111" text-anchor="middle">+370 ms</text>
+
+  <line x1="16" y1="208" x2="624" y2="208" stroke="#e6e6e6"/>
+
+  <text x="16" y="234" font-size="12.5" fill="#666">基座 Qwen2.5-7B-Instruct；增量延迟指相对 Base 多出来的那部分。</text>
+  <text x="16" y="254" font-size="12.5" fill="#888">三组同测试集、同解码参数，F1 从 73.2 降到 72.5。</text>
+</svg>

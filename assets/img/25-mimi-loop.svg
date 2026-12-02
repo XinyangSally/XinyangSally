@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="640" height="300" fill="#ffffff"/>
+  <text x="16" y="30" font-size="16" font-weight="700" fill="#111">四项能力是一条链，每环各有自己的状态边界</text>
+
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a8a8a"/>
+    </marker>
+  </defs>
+
+  <!-- 1 路由 -->
+  <rect x="12" y="64" width="140" height="96" rx="6" fill="#f5f8fc" stroke="#cfddeb"/>
+  <text x="82" y="92" font-size="14" font-weight="700" fill="#333" text-anchor="middle">① 模型路由</text>
+  <text x="82" y="116" font-size="12" fill="#666" text-anchor="middle">model_card</text>
+  <text x="82" y="136" font-size="12" fill="#666" text-anchor="middle">20+ provider</text>
+
+  <!-- 2 流式 -->
+  <rect x="172" y="64" width="140" height="96" rx="6" fill="#f5f8fc" stroke="#cfddeb"/>
+  <text x="242" y="92" font-size="14" font-weight="700" fill="#333" text-anchor="middle">② 流式输出</text>
+  <text x="242" y="116" font-size="12" fill="#666" text-anchor="middle">stream_id</text>
+  <text x="242" y="136" font-size="12" fill="#666" text-anchor="middle">下一 chunk 断开</text>
+
+  <!-- 3 文档 -->
+  <rect x="332" y="64" width="140" height="96" rx="6" fill="#eaf3fb" stroke="#2f7fc1"/>
+  <text x="402" y="92" font-size="14" font-weight="700" fill="#1c5fa8" text-anchor="middle">③ 文档问答</text>
+  <text x="402" y="116" font-size="12" fill="#41637f" text-anchor="middle">OCR → 切块</text>
+  <text x="402" y="136" font-size="12" fill="#41637f" text-anchor="middle">按编号注入引用</text>
+
+  <!-- 4 回写 -->
+  <rect x="492" y="64" width="136" height="96" rx="6" fill="#fdf5e9" stroke="#c97713"/>
+  <text x="560" y="92" font-size="14" font-weight="700" fill="#8a5206" text-anchor="middle">④ PDF 回写</text>
+  <text x="560" y="116" font-size="12" fill="#7a6448" text-anchor="middle">引用 → 坐标</text>
+  <text x="560" y="136" font-size="12" fill="#7a6448" text-anchor="middle">导出带高亮</text>
+
+  <line x1="154" y1="112" x2="168" y2="112" stroke="#8a8a8a" stroke-width="1.6" marker-end="url(#m)"/>
+  <line x1="314" y1="112" x2="328" y2="112" stroke="#8a8a8a" stroke-width="1.6" marker-end="url(#m)"/>
+  <line x1="474" y1="112" x2="488" y2="112" stroke="#8a8a8a" stroke-width="1.6" marker-end="url(#m)"/>
+
+  <line x1="12" y1="180" x2="628" y2="180" stroke="#f0f0f0"/>
+  <g font-size="11.5" fill="#999" text-anchor="middle">
+    <text x="82" y="202">状态：provider 能力表</text>
+    <text x="242" y="202">状态：单次请求的流</text>
+    <text x="402" y="202">状态：会话内的文档集</text>
+    <text x="560" y="202">状态：文档与标注坐标</text>
+  </g>
+
+  <text x="16" y="244" font-size="12.5" fill="#666">四段状态互不复用：一次对话里的文档集不会污染下一次请求的流式状态。</text>
+  <text x="16" y="266" font-size="12.5" fill="#888">这一页只说明能力是否打通，不报准确率、延迟或用户数。</text>
+</svg>

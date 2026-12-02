@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a8a8a"/>
+    </marker>
+    <marker id="bb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f7fc1"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="430" fill="#ffffff"/>
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#111">三个模块串在一条推理路径上：示例注入 → 单次前向推理 → 图谱多跳检索</text>
+
+  <!-- 输入 -->
+  <rect x="24" y="176" width="110" height="56" rx="3" fill="#fff" stroke="#cfcfcf"/>
+  <text x="79" y="200" font-size="13" text-anchor="middle" fill="#333">医学问题</text>
+  <text x="79" y="218" font-size="11" text-anchor="middle" fill="#777">多跳 / 实体密集</text>
+
+  <!-- 模块1 动态示例 -->
+  <rect x="176" y="140" width="212" height="128" rx="3" fill="#eef5fc" stroke="#2f7fc1"/>
+  <text x="282" y="166" font-size="13" font-weight="700" fill="#1c5fa8" text-anchor="middle">① 动态示例召回</text>
+  <text x="194" y="190" font-size="11.5" fill="#41637f">Sentence-BERT 相似度检索</text>
+  <text x="194" y="210" font-size="11.5" fill="#41637f">＋ UMLS 术语过滤</text>
+  <text x="194" y="230" font-size="11.5" fill="#41637f">替代固定示例库</text>
+  <text x="194" y="252" font-size="10.5" fill="#7b93a8">示例随问题语义自适应</text>
+
+  <!-- 模块2 统一推理 -->
+  <rect x="428" y="140" width="212" height="128" rx="3" fill="#f7f9fc" stroke="#cfcfcf"/>
+  <text x="534" y="166" font-size="13" font-weight="700" fill="#333" text-anchor="middle">② 统一推理</text>
+  <text x="446" y="190" font-size="11.5" fill="#555">plan / thought / action</text>
+  <text x="446" y="210" font-size="11.5" fill="#555">合并为单次前向生成</text>
+  <text x="446" y="230" font-size="11.5" fill="#555">省掉多轮编排往返</text>
+  <text x="446" y="252" font-size="10.5" fill="#888">一次模型调用完成一次推理</text>
+
+  <!-- 模块3 图谱检索 -->
+  <rect x="680" y="140" width="212" height="128" rx="3" fill="#fdf5e9" stroke="#c97713"/>
+  <text x="786" y="166" font-size="13" font-weight="700" fill="#8a5206" text-anchor="middle">③ 图谱多跳检索</text>
+  <text x="698" y="190" font-size="11.5" fill="#7a6448">异构知识图谱路径</text>
+  <text x="698" y="210" font-size="11.5" fill="#7a6448">1–5 跳，随问题复杂度</text>
+  <text x="698" y="230" font-size="11.5" fill="#7a6448">本体约束（UMLS / GO）</text>
+  <text x="698" y="252" font-size="10.5" fill="#9a8265">路径深度由证据充分度决定</text>
+
+  <!-- 早退 -->
+  <rect x="428" y="316" width="212" height="56" rx="3" fill="#fff" stroke="#2f7fc1"/>
+  <text x="534" y="340" font-size="13" font-weight="700" fill="#1c5fa8" text-anchor="middle">置信度早退</text>
+  <text x="534" y="358" font-size="11" fill="#41637f" text-anchor="middle">置信度够就停，不够再往下跳</text>
+
+  <line x1="134" y1="204" x2="172" y2="204" stroke="#8a8a8a" marker-end="url(#b)"/>
+  <line x1="388" y1="204" x2="424" y2="204" stroke="#8a8a8a" marker-end="url(#b)"/>
+  <line x1="640" y1="204" x2="676" y2="204" stroke="#8a8a8a" marker-end="url(#b)"/>
+  <path d="M786 268 L786 344 L644 344" fill="none" stroke="#2f7fc1" marker-end="url(#bb)"/>
+  <path d="M534 268 L534 312" fill="none" stroke="#2f7fc1" marker-end="url(#bb)"/>
+
+  <text x="24" y="404" font-size="11.5" fill="#666">多跳路径示例：突变 → 蛋白 → 通路 → 疾病；路径深度由置信度决定，不由固定跳数决定。</text>
+</svg>

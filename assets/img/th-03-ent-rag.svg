@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 248" width="372" height="248" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="372" height="248" fill="#e7eef7"/>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4a7ba6"/>
+    </marker>
+  </defs>
+
+  <!-- 制度文档（按条款切分） -->
+  <rect x="18" y="52" width="62" height="86" rx="6" fill="#c3d6e8"/>
+  <rect x="10" y="42" width="62" height="86" rx="6" fill="#ffffff" stroke="#c2d3e4"/>
+  <g fill="#c97713">
+    <rect x="20" y="56" width="42" height="6" rx="3"/>
+    <rect x="20" y="72" width="42" height="6" rx="3"/>
+  </g>
+  <g fill="#dbe6f2">
+    <rect x="20" y="86" width="42" height="6" rx="3"/>
+    <rect x="20" y="100" width="30" height="6" rx="3"/>
+    <rect x="20" y="114" width="42" height="6" rx="3"/>
+  </g>
+
+  <line x1="76" y1="86" x2="104" y2="86" stroke="#4a7ba6" stroke-width="2" marker-end="url(#a3)"/>
+
+  <!-- 检索库（圆柱） -->
+  <ellipse cx="140" cy="60" rx="34" ry="12" fill="#7fadd4"/>
+  <rect x="106" y="60" width="68" height="72" fill="#9dc0dd"/>
+  <ellipse cx="140" cy="132" rx="34" ry="12" fill="#7fadd4"/>
+  <ellipse cx="140" cy="60" rx="34" ry="12" fill="#5f97c8"/>
+  <ellipse cx="140" cy="60" rx="20" ry="7" fill="#2f7fc1"/>
+  <g fill="#ffffff" opacity=".55">
+    <rect x="118" y="86" width="44" height="5" rx="2.5"/>
+    <rect x="118" y="100" width="30" height="5" rx="2.5"/>
+    <rect x="118" y="114" width="44" height="5" rx="2.5"/>
+  </g>
+
+  <line x1="180" y1="96" x2="208" y2="96" stroke="#4a7ba6" stroke-width="2" marker-end="url(#a3)"/>
+
+  <!-- 带引用锚点的答案 -->
+  <rect x="216" y="42" width="138" height="108" rx="9" fill="#ffffff" stroke="#c2d3e4"/>
+  <rect x="230" y="58" width="86" height="7" rx="3" fill="#dbe6f2"/>
+  <rect x="230" y="74" width="106" height="7" rx="3" fill="#dbe6f2"/>
+  <rect x="230" y="90" width="70" height="7" rx="3" fill="#dbe6f2"/>
+  <rect x="228" y="104" width="114" height="18" rx="4" fill="#eaf2fa" stroke="#2f7fc1"/>
+  <rect x="236" y="110" width="60" height="6" rx="3" fill="#2f7fc1"/>
+
+  <!-- 两项指标：忠实度长、正确度短 -->
+  <rect x="216" y="168" width="138" height="9" rx="4.5" fill="#dfe8f2"/>
+  <rect x="216" y="168" width="120" height="9" rx="4.5" fill="#2f7fc1"/>
+  <rect x="216" y="188" width="138" height="9" rx="4.5" fill="#dfe8f2"/>
+  <rect x="216" y="188" width="91" height="9" rx="4.5" fill="#c97713"/>
+  <rect x="216" y="210" width="46" height="7" rx="3" fill="#c9d7e5"/>
+  <rect x="216" y="224" width="72" height="7" rx="3" fill="#dfe8f2"/>
+</svg>

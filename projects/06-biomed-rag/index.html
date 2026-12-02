@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="06 BioMed-RAG · 项目详情" data-en="06 BioMed-RAG · Project">06 BioMed-RAG · 项目详情</title>
+<meta name="description" data-zh="06 BioMed-RAG项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。" data-en="Project detail for 06 BioMed-RAG: role, problem, method, outcome and boundary, plus tech stack, figures with captions, honest scoping and same-section navigation." content="06 BioMed-RAG项目详情：按角色、问题、方法、成果与边界分段呈现，附技术栈、图片与图注、诚实标注与同栏目导航。">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html" title="回到首页 / Back to home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
+    </a>
+    <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    <div class="nav-tools">
+      <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
+        <button type="button" class="on" data-lang="zh" aria-pressed="true">中</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+      <a class="nav-cta" href="../../contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
+    </div>
+    <details class="nav-mobile">
+      <summary aria-label="展开导航菜单 / Open navigation menu"><span class="lang-zh">菜单 ☰</span><span class="lang-en">Menu ☰</span></summary>
+      <nav class="nav-menu" aria-label="移动端导航 / Mobile navigation"><a href="../../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../../projects/index.html" aria-current="page"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../../contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap-wide">
+<nav class="crumb" aria-label="Breadcrumb / 面包屑"><a href="../../index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a><span>›</span><a href="../../projects/index.html">Projects</a><span>›</span><span class="lang-zh">06 BioMed-RAG</span><span class="lang-en">06 BioMed-RAG</span></nav>
+<div class="page-head"><h1><span class="lang-zh">BioMed-RAG：延迟降下来，准确率不往下掉。</span><span class="lang-en">BioMed-RAG: lower latency without losing accuracy.</span></h1><p class="lead"><span class="lang-zh">课程项目 <span class="slug">06-biomed-rag</span> · 共同第一作者 / 提出者。</span><span class="lang-en">Course project <span class="slug">06-biomed-rag</span> · co-first author and proposer.</span></p></div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section id="role"><h3><span class="lang-zh">角色与澄清</span><span class="lang-en">Role and clarification</span></h3><p><span class="lang-zh">课程项目，本人为共同第一作者与方案提出者。工作集中在推理链压缩与置信度早退；固定 backbone 为 Qwen2.5-7B-Instruct，用 vLLM 部署，不把它写成全新模型训练。</span><span class="lang-en">Course project where I was co-first author and proposer. My work focused on compressing the reasoning trace and confidence-based early exit, with a fixed Qwen2.5-7B-Instruct backbone served by vLLM; this is not presented as training a new model.</span></p></section><section id="problem"><h3><span class="lang-zh">问题</span><span class="lang-en">Problem</span></h3><p><span class="lang-zh">标准 GraphRAG 要 3–5 轮迭代检索，临床问答等不了这么久。能不能把规划 / 思考 / 动作的多轮往返压成更少的模型调用，同时不牺牲答案质量？</span><span class="lang-en">Standard GraphRAG needs three to five iterative retrieval rounds, too slow for clinical QA. Can we compress the plan / thought / action round trips into fewer model calls without sacrificing answer quality?</span></p></section><section id="method"><h3><span class="lang-zh">方法</span><span class="lang-en">Method</span></h3><p><span class="lang-zh">三个模块：把 planning / thought / action 合并为一次前向；置信度 ≥ 0.9 时早退；注入 Top-3 语义近邻示例作为动态 few-shot。backbone 固定，变化只在推理编排。</span><span class="lang-en">Three modules: merge planning / thought / action into a single forward pass; exit early when confidence is at least 0.9; inject Top-3 semantic-neighbour examples as dynamic few-shot prompts. The backbone stays fixed and only inference orchestration changes.</span></p><details class="fold"><summary><span class="lang-zh">看三模块消融</span><span class="lang-en">See the three-module ablation</span></summary><div class="fold-body"><span class="lang-zh">单用早退得到 42.15% 准确率但省时有限；单用统一架构省时最多但掉到 39.82%；两者与近邻注入组合回到 40.94%。因此延迟收益来自组合，不来自单独一个技巧。</span><span class="lang-en">Early exit alone reached 42.15% accuracy with limited time saving; the unified architecture alone saved the most time but dropped to 39.82%; combining all modules returned to 40.94%. The latency gain comes from the combination, not any single trick.</span></div></details><div class="section-media"><img src="../../assets/img/20-biomed-pipeline.png" alt="图 · AGIEM 与反思循环"></div></section><section id="result"><h3><span class="lang-zh">量化成果</span><span class="lang-en">Results</span></h3><p><span class="lang-zh"><b>BioMed-RAG 在核心指标不下降的前提下平均降低 27% 推理延迟</b>，准确率 40.94% vs 40.74% 持平。消融说明「省时间」与「保质量」必须一起看，单模块最优不等于组合最优。</span><span class="lang-en"><b>BioMed-RAG reduces inference latency by 27% on average without lowering core metrics</b>; accuracy is 40.94% versus 40.74%, essentially unchanged. The ablation shows that speed and quality must be read together: the best single module is not the best combination.</span></p><div class="section-media"><img src="../../assets/img/21-biomed-arch.png" alt="图 · 三系统对照：准确率 / token / 耗时"></div></section><section id="boundary"><h3><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></h3><p><span class="lang-zh">结论限于固定 backbone 与该项目的数据集；早退阈值依赖置信度校准，换模型或换领域需要重新定阈值。公开图位不展示任何内部路径或凭据。</span><span class="lang-en">The conclusion is limited to the fixed backbone and this project’s dataset; the early-exit threshold depends on confidence calibration and must be re-tuned for another model or domain. Public placeholders show no internal paths or credentials.</span></p></section>
+      <section id="cta">
+        <h3><span class="lang-zh">下一步</span><span class="lang-en">Next steps</span></h3>
+        <div class="cta-line"><a class="text-btn" href="../../contact/index.html"><span class="lang-zh">下载简历 ↗</span><span class="lang-en">Download CV ↗</span></a><a class="text-btn secondary" href="mailto:xinyangsally@163.com"><span class="lang-zh">邮件联系</span><span class="lang-en">Email me</span></a><a class="text-btn secondary" href="../../projects/index.html"><span class="lang-zh">看项目总览 →</span><span class="lang-en">See all projects →</span></a></div>
+      </section>
+    </div>
+
+    <aside class="detail-side" aria-label="Project at a glance / 项目速览">
+      <div class="side-block">
+        <h3><span class="lang-zh">项目速览</span><span class="lang-en">Project at a glance</span></h3>
+        <div class="side-kv">
+          <div><span class="k"><span class="lang-zh">角色</span><span class="lang-en">Role</span></span><div class="v"><span class="lang-zh">课程项目；共同第一作者 / 提出者</span><span class="lang-en">Course project; co-first author / proposer</span></div><div class="b"><span class="lang-zh">三模块设计由我提出并参与验证</span><span class="lang-en">I proposed the three-module design and helped validate it</span></div></div>
+          <div><span class="k"><span class="lang-zh">状态</span><span class="lang-en">Status</span></span><div class="v"><span class="lang-zh">课程项目 · 共同一作</span><span class="lang-en">Course project · co-first author</span></div><div class="b"><span class="lang-zh">slug：06-biomed-rag</span><span class="lang-en">slug: 06-biomed-rag</span></div></div>
+        </div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">技术栈</span><span class="lang-en">Tech stack</span></h3>
+        <p><span class="lang-zh">GraphRAG · Qwen2.5-7B-Instruct · vLLM · 置信度早退 · Top-3 语义近邻</span><span class="lang-en">GraphRAG · Qwen2.5-7B-Instruct · vLLM · confidence-based early exit · Top-3 semantic neighbours</span></p>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">量化成果</span><span class="lang-en">Numbers and scope</span></h3>
+        <div class="side-kv"><div><span class="k"><span class="lang-zh">推理延迟</span><span class="lang-en">Inference latency</span></span><div class="v mono"><span class="lang-zh">平均降低 27%</span><span class="lang-en">27% lower on average</span></div><div class="b"><span class="lang-zh">BioMed-RAG 在核心指标不下降的前提下</span><span class="lang-en">BioMed-RAG, with core metrics unchanged</span></div></div><div><span class="k"><span class="lang-zh">准确率</span><span class="lang-en">Accuracy</span></span><div class="v mono"><span class="lang-zh">40.94% vs 40.74%</span><span class="lang-en">40.94% vs 40.74%</span></div><div class="b"><span class="lang-zh">基本持平</span><span class="lang-en">Essentially unchanged</span></div></div></div>
+      </div>
+      <div class="side-block">
+        <h3><span class="lang-zh">本页导航</span><span class="lang-en">On this page</span></h3>
+        <nav class="anchor-nav" aria-label="Anchors / 锚点"><a href="#role"><span class="lang-zh">角色</span><span class="lang-en">Role</span></a><a href="#problem"><span class="lang-zh">问题</span><span class="lang-en">Problem</span></a><a href="#method"><span class="lang-zh">方法</span><span class="lang-en">Method</span></a><a href="#result"><span class="lang-zh">成果</span><span class="lang-en">Results</span></a><a href="#boundary"><span class="lang-zh">边界</span><span class="lang-en">Boundary</span></a></nav>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="prevnext" aria-label="Same-section navigation / 同栏目导航"><a href="../../projects/04-dentalgpt/index.html"><span class="lang-zh">← 上一个项目 · 04 DentalGPT</span><span class="lang-en">← Previous project · 04 DentalGPT</span></a><a href="../../projects/07-mimi-chat/index.html"><span class="lang-zh">下一个项目 · 07 Mimi Chat →</span><span class="lang-en">Next project · 07 Mimi Chat →</span></a></nav>
+
+</main>
+<footer class="footer">
+  <span class="lang-zh">© 2026 王欣阳 · 最后更新 2026-12 · PaperMod-Academic 风格 ·</span><span class="lang-en">© 2026 Xinyang Wang · Last updated 2026-12 · PaperMod-Academic style ·</span>
+  <a href="https://xinyangsally.github.io" target="_blank" rel="noopener noreferrer">xinyangsally.github.io</a> · <a href="mailto:xinyangsally@163.com">xinyangsally@163.com</a>
+</footer>
+</body>
+</html>
