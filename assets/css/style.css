@@ -229,6 +229,9 @@ img,svg{max-width:100%}
 .brand:hover img.brand-logo{opacity:.72}
 /* 线稿是黑线透明底：暗色主题下反相成白线，否则黑线落在深背景上几乎不可见 */
 html[data-theme="dark"] .brand img.brand-logo{filter:invert(1)}
+/* 书法 slogan「让推理有边界」：与头像并排，高度低于头像；暗色同样反相成白字 */
+.brand img.brand-slogan{display:block;flex:none;height:24px;width:auto;margin-left:10px;object-fit:contain}
+html[data-theme="dark"] .brand img.brand-slogan{filter:invert(1)}
 /* 焦点圈画在图标外圈（圆角 50%），链接本身不显示矩形 outline */
 .brand:focus-visible{outline:none}
 .brand:focus-visible img.brand-logo{outline:2px solid var(--link);outline-offset:2px;border-radius:50%}
@@ -685,6 +688,7 @@ main{padding-bottom:24px}
 
   /* 图标第二档：40 → 36 */
   .brand img.brand-logo{width:36px;height:36px}
+  .brand img.brand-slogan{height:18px;margin-left:8px}
   .page-head h1{font-size:27px}
   .identity h1{font-size:25px}
   .entry h3{font-size:16px}
@@ -705,6 +709,7 @@ main{padding-bottom:24px}
   /* 移动端栏高回到 auto：品牌与工具区不再撑 60px */
   .brand{min-height:40px}
   .brand img.brand-logo{width:36px;height:36px}
+  .brand img.brand-slogan{height:18px;margin-left:8px}
   .nav-menu{display:none}
   .nav-tools{order:2;gap:8px}
   .lang-switch{font-size:12.5px;min-height:40px}
@@ -798,6 +803,7 @@ main{padding-bottom:24px}
   .entry-thumb img{height:auto}
   /* 图标第三档：36 → 32（320 下首行还要塞下工具区） */
   .brand img.brand-logo{width:32px;height:32px}
+  .brand img.brand-slogan{height:15px;margin-left:7px}
   .nav-cta{font-size:12.5px}
   .sec{margin-top:28px}
   .story{margin-top:20px}
@@ -890,6 +896,8 @@ h1#site-name.type-wrap{display:inline-grid;position:relative}
 .px-text-btn{position:relative}
 .px-text-btn::after{content:"";position:absolute;right:0;bottom:-2px;width:2px;height:2px;background:var(--bar-orange);opacity:0}
 .px-text-btn:hover::after{opacity:1}
+/* 极窄屏（≤389）：隐藏书法 slogan，避免与语言/主题按钮争宽导致导航横向溢出 */
+@media (max-width:389px){.brand img.brand-slogan{display:none}}
 
 /* ---------- 响应式：机器人尺寸 / LOADING 尺寸（规范 §8.1） ---------- */
 @media (max-width:900px){
