@@ -100,11 +100,11 @@
   --c-dbe6f5:#dbe6f5;
   --c-243044:#243044;
   --c-3a4150:#3a4150;
-  --c-555555:#555555;
   --c-000000:#000000;
   --c-cfcfcf:#cfcfcf;
   --c-bbbbbb:#bbbbbb;
   --c-c2c2c2:#c2c2c2;
+  --c-555555:#555555;
   --c-eef2f8:#eef2f8;
   --c-f1f1f1:#f1f1f1;
   --c-c9c9c9:#c9c9c9;
@@ -216,14 +216,29 @@ img,svg{max-width:100%}
      gap 取 0 是为了让下面 .nav-tools 的 28px 就是真实视觉间距（gap 会与之叠加） */
   height:60px;display:flex;align-items:center;justify-content:flex-start;gap:0;
 }
-.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-size:22px;font-weight:700;white-space:nowrap;min-height:60px}
-.brand svg{flex:none;width:18px;height:18px;color:var(--c-555555)}
+/* 品牌区：只剩一枚线描头像图标（文字名移到 .sr-only）。
+   min-height 60px 与栏高对齐，确保导航高度不变；padding-inline 6px + 负 margin
+   让图标视觉上仍贴着 24px 内边距。 */
+.brand{display:inline-flex;align-items:center;min-height:60px;color:var(--ink);padding-inline:6px;margin-inline:-6px;white-space:nowrap;position:relative}
+/* 桌面盒 52×60、移动端 48×40，离规范 §548 的 ≥44×44 触摸目标差一点：
+   沿用 .nav-cta::after 的透明扩展手法补到 60×64 / 56×44，
+   纯绝对定位、不影响布局，上下各只溢出 2px 且无可点元素被遮挡。 */
+.brand::after{content:"";position:absolute;inset:-2px -4px}
+/* 尺寸三档：默认 40 / ≤760 36 / ≤470 32（PNG 线稿，object-fit:contain 防变形） */
+.brand img.brand-logo{display:block;flex:none;width:40px;height:40px;object-fit:contain;transition:opacity 140ms ease}
+.brand:hover img.brand-logo{opacity:.72}
+/* 线稿是黑线透明底：暗色主题下反相成白线，否则黑线落在深背景上几乎不可见 */
+html[data-theme="dark"] .brand img.brand-logo{filter:invert(1)}
+/* 焦点圈画在图标外圈（圆角 50%），链接本身不显示矩形 outline */
+.brand:focus-visible{outline:none}
+.brand:focus-visible img.brand-logo{outline:2px solid var(--link);outline-offset:2px;border-radius:50%}
 .brand .sub{color:var(--muted);font-weight:400;font-size:13px}
 .nav-menu{display:flex;align-items:center;gap:28px;margin-left:auto}
 .nav-menu a{
   color:var(--body);font-size:15px;font-weight:500;letter-spacing:0;
   /* 44px 是点击区下限；padding-top 6px 让文字中心落在 60px 栏高的 30px 处，
-     与 .brand 的文字中心对齐（padding 越大文字越往下掉：中心 ≈ 27 + padding-top/2）。
+     与 .brand 图标中心（40px logo 居中，中心同为 30px）对齐
+     （padding 越大文字越往下掉：中心 ≈ 27 + padding-top/2）。
      下划线由 border-bottom 承担，距文字底部约 7px。 */
   min-height:44px;padding:6px 0 4px;display:inline-flex;align-items:center;
   border-bottom:2px solid transparent;
@@ -612,8 +627,7 @@ main{padding-bottom:24px}
   /* 缩略图 196 → 180，给放大的文字列腾 16px */
   .entry{grid-template-columns:180px minmax(0,1fr);gap:16px}
 
-  /* 字号第一档回落 */
-  .brand{font-size:21px}
+  /* 字号第一档回落（品牌区已无可见文字，故不再回落字号） */
   .nav-menu a{font-size:14.5px}
   .nav-cta{font-size:13px}
   .page-head h1{font-size:28px}
@@ -669,8 +683,8 @@ main{padding-bottom:24px}
   .entry{grid-template-columns:132px minmax(0,1fr);gap:12px}
   .entry-thumb img{height:92px}
 
-  .brand{font-size:20px}
-  .brand svg{width:17px;height:17px}
+  /* 图标第二档：40 → 36 */
+  .brand img.brand-logo{width:36px;height:36px}
   .page-head h1{font-size:27px}
   .identity h1{font-size:25px}
   .entry h3{font-size:16px}
@@ -689,8 +703,8 @@ main{padding-bottom:24px}
   .wrap,.wrap-wide,.nav-inner{padding-inline:16px}
   .nav-inner{height:auto;min-height:52px;flex-wrap:wrap;padding-block:8px;gap:4px 12px}
   /* 移动端栏高回到 auto：品牌与工具区不再撑 60px */
-  .brand{font-size:17px;min-height:40px}
-  .brand svg{width:16px;height:16px}
+  .brand{min-height:40px}
+  .brand img.brand-logo{width:36px;height:36px}
   .nav-menu{display:none}
   .nav-tools{order:2;gap:8px}
   .lang-switch{font-size:12.5px;min-height:40px}
@@ -782,9 +796,8 @@ main{padding-bottom:24px}
      否则手机上整张卡九成是图，文字被挤到屏幕外一屏 */
   .entry-thumb{max-width:280px}
   .entry-thumb img{height:auto}
-  /* 320px 下英文品牌「Xinyang Wang」17px 会顶破首行，降一档 */
-  .brand{font-size:16px}
-  .brand svg{width:15px;height:15px}
+  /* 图标第三档：36 → 32（320 下首行还要塞下工具区） */
+  .brand img.brand-logo{width:32px;height:32px}
   .nav-cta{font-size:12.5px}
   .sec{margin-top:28px}
   .story{margin-top:20px}
