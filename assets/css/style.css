@@ -847,36 +847,17 @@ h1#site-name.type-wrap{display:inline-grid;position:relative}
 .px-loader-pct{font:13px var(--mono);color:var(--px-navy);font-variant-numeric:tabular-nums;margin-top:8px}
 .px-bot-svg.px-loader-bot{width:144px;height:144px;margin-top:32px}
 
-/* ---------- ③ 常驻像素机器人（规范 §3.2 / §4.5） ---------- */
-.px-bot-wrap{position:fixed;right:28px;bottom:28px;z-index:60;width:96px;height:96px}
-.px-bot{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
-/* 透明扩展触控区到 ≥44×44（320 档可见 64px，仍满足） */
-.px-bot::before{content:"";position:absolute;inset:-8px}
-.px-bot:focus-visible{outline:2px solid var(--link);outline-offset:4px}
-.px-bot-tilt{display:block;width:100%;height:100%;transition:transform 120ms ease}
-.px-bot-body{display:block;width:100%;height:100%;animation:px-float 2.4s ease-in-out infinite}
-.px-bot:hover .px-bot-body{animation-duration:1.2s}
-@keyframes px-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.px-bot.is-scrolling .px-bot-tilt{transform:rotate(-6deg) translateY(2px)}
-.px-bot.is-scrolling-up .px-bot-tilt{transform:rotate(5deg)}
-/* overflow:visible：手臂在 col11 贴 viewBox 右缘，挥手外摆时会略超出 12×12，
-   不放开会被 SVG 视口裁掉。 */
+/* ---------- ③ 像素小人图形本身（仅 LOADING 遮罩复用，无任何悬浮/交互件） ---------- */
+/* overflow:visible：手臂在 col11 贴 viewBox 右缘，不放开会被 SVG 视口裁掉。 */
 .px-bot-svg{display:block;width:100%;height:100%;overflow:visible}
 .px-bot-svg rect{fill:var(--px-navy)}
 .px-bot-svg .px-face{fill:var(--px-light)}
 .px-bot-svg .px-ant{fill:var(--bar-orange);transition:opacity 200ms ease}
-.px-bot:hover .px-ant{animation:px-ant 200ms ease}
-@keyframes px-ant{0%{opacity:1}50%{opacity:.4}100%{opacity:1}}
 .px-eye{transform-origin:center;transition:transform 120ms ease}
-.px-bot.is-blink .px-eye{transform:scaleY(.15)}
 /* 折臂 L 形：下段 col10 贴身体右壁、上段 col11 与下段相连。origin 放在
-   下段顶端靠身体一侧（肩关节 10,5），挥手绕肩转、不甩飞；
+   下段顶端靠身体一侧（肩关节 10,5）；
    transform-box:view-box 让 origin 按 12×12 网格单位解释。 */
 .px-arm{transform-origin:10px 5px;transform-box:view-box}
-.px-bot.is-waving .px-arm{animation:px-wave 600ms ease-out}
-@keyframes px-wave{0%{transform:rotate(0)}25%{transform:rotate(-28deg)}50%{transform:rotate(0)}75%{transform:rotate(-14deg)}100%{transform:rotate(0)}}
-.px-bubble{position:absolute;bottom:calc(100% + 12px);right:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 8px;font-size:12px;color:var(--body);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity 200ms ease,visibility 200ms ease;pointer-events:none}
-.px-bubble.show{opacity:1;visibility:visible}
 
 /* ---------- ④ 五处像素装饰（规范 §7） ---------- */
 /* 2：头像外接正方形四角 6×6 角标 */
@@ -899,38 +880,23 @@ h1#site-name.type-wrap{display:inline-grid;position:relative}
 /* 极窄屏（≤389）：隐藏书法 slogan，避免与语言/主题按钮争宽导致导航横向溢出 */
 @media (max-width:389px){.brand img.brand-slogan{display:none}}
 
-/* ---------- 响应式：机器人尺寸 / LOADING 尺寸（规范 §8.1） ---------- */
-@media (max-width:900px){
-  .px-bot-wrap{right:20px;bottom:20px;width:88px;height:88px}
-}
+/* ---------- 响应式：LOADING 尺寸（规范 §8.1） ---------- */
 @media (max-width:639px){
   .px-loader-title{font-size:15px}
   .px-loader-bar{width:200px;height:10px}
   .px-loader-pct{font-size:12px}
   .px-bot-svg.px-loader-bot{width:96px;height:96px}
   .px-avatar-frame{width:72px;margin-inline:0}
-  /* 窄屏彩蛋降级（用户裁决）：默认缩到 42px + 半透明，正文仍可读；
-     点击/Enter/Space 临时放大回 72px 不透明，气泡淡出后自动缩回。
-     触控热区 .px-bot::before inset:-8px → 58×58，仍 ≥44×44。
-     LOADING 机器人居中不压正文，不在此断点改动。 */
-  .px-bot-wrap{right:16px;bottom:16px;width:42px;height:42px;transition:width 180ms ease,height 180ms ease}
-  .px-bot{opacity:.45;transition:opacity 180ms ease}
-  .px-bot-wrap.is-open{width:72px;height:72px}
-  .px-bot-wrap.is-open .px-bot{opacity:1}
 }
-/* 390 与 320 分档：现有 470 断点会同时命中 390，故窄档单独收在 359。
-   390 常态 42px / 点开 72px；320 常态 40px / 点开 64px（触控区 56×56）。 */
+/* 390 与 320 分档：现有 470 断点会同时命中 390，故窄档单独收在 359。 */
 @media (max-width:359px){
   .px-loader-bar{width:176px}
   .px-bot-svg.px-loader-bot{width:84px;height:84px}
-  .px-bot-wrap{right:12px;bottom:12px;width:40px;height:40px}
-  .px-bot-wrap.is-open{width:64px;height:64px}
 }
 
 /* ---------- reduced-motion：关掉全部位移动画，保留静态内容（规范 §5.5） ---------- */
 @media (prefers-reduced-motion:reduce){
   .px-loader{display:none!important}
-  /* 关掉位移动画，但保留窄屏「小+半透明 ↔ 点开大+不透明」的静态状态切换 */
-  .px-cursor,.px-bot-body,.px-ant,.px-arm,.px-bot-tilt,.px-eye,
-  .px-bot-wrap,.px-bot{animation:none!important;transition:none!important}
+  /* 关掉残留的位移/过渡动画（图形本身静态保留） */
+  .px-cursor,.px-ant,.px-arm,.px-eye{animation:none!important;transition:none!important}
 }
