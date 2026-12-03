@@ -50,6 +50,13 @@
   /* 三档关系：导航 1120 ≥ 详情页 1120 > 列表页 1024。
      列表页头比身每侧宽 48px（宽头窄身），详情页头身齐平，任何页都不会出现「头比身子窄」。 */
   --nav-max:1120px;
+
+  /* 首页动态版专用（规范 §2.2）：像素主色 / 机器人面 / 装饰描边 / 点阵纹理。
+     必须定义在 :root 块内，finalize_css() 只令牌化 :root 之后的内容。 */
+  --px-navy:#16233b;
+  --px-light:#ffffff;
+  --px-line:#d7dee8;
+  --px-dot:#dcdcdc;
   --c-17181b:#17181b;
   --c-202126:#202126;
   --c-1b1c20:#1b1c20;
@@ -90,6 +97,9 @@
   --c-a2a5ac:#a2a5ac;
   --c-3c4047:#3c4047;
   --c-33291a:#33291a;
+  --c-dbe6f5:#dbe6f5;
+  --c-243044:#243044;
+  --c-3a4150:#3a4150;
   --c-555555:#555555;
   --c-000000:#000000;
   --c-cfcfcf:#cfcfcf;
@@ -164,6 +174,11 @@ html[data-theme="dark"]{
   --c-eeeeee:var(--c-292b31);
   --c-fafafa:var(--c-1b1c20);
   --c-f0f0f0:var(--c-2a2c32);
+  /* 首页动态版反相：亮轮廓 + 暗脸（规范 §4.4 / §2.2） */
+  --px-navy:var(--c-dbe6f5);
+  --px-light:var(--c-243044);
+  --px-line:var(--c-3a4150);
+  --px-dot:var(--c-2e3138);
   color-scheme:dark;
 }
 
@@ -785,3 +800,116 @@ html[data-lang="en"] .lang-en{display:revert}
 /* revert 会抹掉组件自带的 display，按组件恢复英文态 */
 html[data-lang="en"] .ph-label.lang-en{display:inline-block}
 html[data-lang="en"] .ph-meta.lang-en{display:block}
+
+
+/* ---------- ① 打字机：sizer 占位，盒子尺寸从 t=0 到终态恒定 ---------- */
+h1#site-name.type-wrap{display:inline-grid;position:relative}
+.type-wrap>span{grid-area:1/1}
+.type-sizer{visibility:hidden;white-space:pre}
+.type-target{white-space:pre}
+/* 装饰 1：h1 文字前的 8×8 橙方块。sizer 与 target 同挂，两者宽度同步。 */
+.type-wrap .type-sizer::before,
+.type-wrap .type-target::before{
+  content:"";display:inline-block;width:8px;height:8px;
+  background:var(--bar-orange);vertical-align:4px;margin-right:10px;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.px-cursor{width:8px;height:1em;background:var(--px-navy);display:inline-block;vertical-align:-2px;margin-left:2px;animation:px-blink 520ms steps(1) infinite}
+@keyframes px-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* ---------- ② 入场 LOADING 遮罩（规范 §5.2） ---------- */
+.px-loader{position:fixed;inset:0;z-index:1000;background:var(--bg)}
+/* 点阵纹理：全屏铺在遮罩底层，opacity .5 只作用于纹理，不淡化文字/进度条 */
+.px-loader::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(var(--px-dot) 1px,transparent 1px);background-size:4px 4px}
+.px-loader-grid{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.px-loader-title{font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:.18em;color:var(--px-navy);text-transform:uppercase}
+.px-loader-bar{width:240px;height:12px;background:var(--line);margin-top:18px}
+.px-loader-fill{height:100%;width:0;background:var(--px-navy)}
+.px-loader-pct{font:13px var(--mono);color:var(--px-navy);font-variant-numeric:tabular-nums;margin-top:8px}
+.px-bot-svg.px-loader-bot{width:144px;height:144px;margin-top:32px}
+
+/* ---------- ③ 常驻像素机器人（规范 §3.2 / §4.5） ---------- */
+.px-bot-wrap{position:fixed;right:28px;bottom:28px;z-index:60;width:96px;height:96px}
+.px-bot{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+/* 透明扩展触控区到 ≥44×44（320 档可见 64px，仍满足） */
+.px-bot::before{content:"";position:absolute;inset:-8px}
+.px-bot:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.px-bot-tilt{display:block;width:100%;height:100%;transition:transform 120ms ease}
+.px-bot-body{display:block;width:100%;height:100%;animation:px-float 2.4s ease-in-out infinite}
+.px-bot:hover .px-bot-body{animation-duration:1.2s}
+@keyframes px-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.px-bot.is-scrolling .px-bot-tilt{transform:rotate(-6deg) translateY(2px)}
+.px-bot.is-scrolling-up .px-bot-tilt{transform:rotate(5deg)}
+/* overflow:visible：手臂在 col11 贴 viewBox 右缘，挥手外摆时会略超出 12×12，
+   不放开会被 SVG 视口裁掉。 */
+.px-bot-svg{display:block;width:100%;height:100%;overflow:visible}
+.px-bot-svg rect{fill:var(--px-navy)}
+.px-bot-svg .px-face{fill:var(--px-light)}
+.px-bot-svg .px-ant{fill:var(--bar-orange);transition:opacity 200ms ease}
+.px-bot:hover .px-ant{animation:px-ant 200ms ease}
+@keyframes px-ant{0%{opacity:1}50%{opacity:.4}100%{opacity:1}}
+.px-eye{transform-origin:center;transition:transform 120ms ease}
+.px-bot.is-blink .px-eye{transform:scaleY(.15)}
+/* 折臂 L 形：下段 col10 贴身体右壁、上段 col11 与下段相连。origin 放在
+   下段顶端靠身体一侧（肩关节 10,5），挥手绕肩转、不甩飞；
+   transform-box:view-box 让 origin 按 12×12 网格单位解释。 */
+.px-arm{transform-origin:10px 5px;transform-box:view-box}
+.px-bot.is-waving .px-arm{animation:px-wave 600ms ease-out}
+@keyframes px-wave{0%{transform:rotate(0)}25%{transform:rotate(-28deg)}50%{transform:rotate(0)}75%{transform:rotate(-14deg)}100%{transform:rotate(0)}}
+.px-bubble{position:absolute;bottom:calc(100% + 12px);right:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 8px;font-size:12px;color:var(--body);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity 200ms ease,visibility 200ms ease;pointer-events:none}
+.px-bubble.show{opacity:1;visibility:visible}
+
+/* ---------- ④ 五处像素装饰（规范 §7） ---------- */
+/* 2：头像外接正方形四角 6×6 角标 */
+.px-avatar-frame{position:relative;width:128px;margin-inline:auto}
+.px-avatar-corners{position:absolute;inset:0;pointer-events:none}
+.px-avatar-corners i{position:absolute;width:6px;height:6px;background:var(--px-line)}
+.px-avatar-corners i:nth-child(1){top:4px;left:4px}
+.px-avatar-corners i:nth-child(2){top:4px;right:4px}
+.px-avatar-corners i:nth-child(3){bottom:4px;left:4px}
+.px-avatar-corners i:nth-child(4){bottom:4px;right:4px}
+/* 3：故事线竖线顶端像素节点 */
+.story{position:relative}
+.story::before{content:"";position:absolute;left:-5px;top:-2px;width:8px;height:8px;background:var(--bar-blue)}
+/* 4：「去哪里看」标题右侧像素格（仅首页有 #route-title） */
+#route-title::after{content:"";display:inline-block;width:28px;height:4px;margin-left:10px;background:repeating-linear-gradient(90deg,var(--bar-blue) 0 4px,transparent 4px 8px)}
+/* 5：CTA hover 右下角像素点（仅首页的 .px-text-btn） */
+.px-text-btn{position:relative}
+.px-text-btn::after{content:"";position:absolute;right:0;bottom:-2px;width:2px;height:2px;background:var(--bar-orange);opacity:0}
+.px-text-btn:hover::after{opacity:1}
+
+/* ---------- 响应式：机器人尺寸 / LOADING 尺寸（规范 §8.1） ---------- */
+@media (max-width:900px){
+  .px-bot-wrap{right:20px;bottom:20px;width:88px;height:88px}
+}
+@media (max-width:639px){
+  .px-loader-title{font-size:15px}
+  .px-loader-bar{width:200px;height:10px}
+  .px-loader-pct{font-size:12px}
+  .px-bot-svg.px-loader-bot{width:96px;height:96px}
+  .px-avatar-frame{width:72px;margin-inline:0}
+  /* 窄屏彩蛋降级（用户裁决）：默认缩到 42px + 半透明，正文仍可读；
+     点击/Enter/Space 临时放大回 72px 不透明，气泡淡出后自动缩回。
+     触控热区 .px-bot::before inset:-8px → 58×58，仍 ≥44×44。
+     LOADING 机器人居中不压正文，不在此断点改动。 */
+  .px-bot-wrap{right:16px;bottom:16px;width:42px;height:42px;transition:width 180ms ease,height 180ms ease}
+  .px-bot{opacity:.45;transition:opacity 180ms ease}
+  .px-bot-wrap.is-open{width:72px;height:72px}
+  .px-bot-wrap.is-open .px-bot{opacity:1}
+}
+/* 390 与 320 分档：现有 470 断点会同时命中 390，故窄档单独收在 359。
+   390 常态 42px / 点开 72px；320 常态 40px / 点开 64px（触控区 56×56）。 */
+@media (max-width:359px){
+  .px-loader-bar{width:176px}
+  .px-bot-svg.px-loader-bot{width:84px;height:84px}
+  .px-bot-wrap{right:12px;bottom:12px;width:40px;height:40px}
+  .px-bot-wrap.is-open{width:64px;height:64px}
+}
+
+/* ---------- reduced-motion：关掉全部位移动画，保留静态内容（规范 §5.5） ---------- */
+@media (prefers-reduced-motion:reduce){
+  .px-loader{display:none!important}
+  /* 关掉位移动画，但保留窄屏「小+半透明 ↔ 点开大+不透明」的静态状态切换 */
+  .px-cursor,.px-bot-body,.px-ant,.px-arm,.px-bot-tilt,.px-eye,
+  .px-bot-wrap,.px-bot{animation:none!important;transition:none!important}
+}
