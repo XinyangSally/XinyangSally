@@ -12,10 +12,7 @@
 <a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
 <header class="site-nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html" title="回到首页 / Back to home">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
-    </a>
+    <a class="brand" href="index.html" title="回到首页 / Back to home"><span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span></a>
     <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="projects/index.html"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="contact/index.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
     <div class="nav-tools">
       <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
@@ -23,6 +20,10 @@
         <span class="sep" aria-hidden="true">/</span>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换到深色模式" data-label-zh="切换到深色模式" data-label-en="Switch to dark mode" aria-pressed="false" title="切换明暗主题 / Toggle light and dark theme">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
       <a class="nav-cta" href="contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
     </div>
     <details class="nav-mobile">
@@ -32,6 +33,7 @@
   </div>
 </header>
 <main id="main" class="wrap">
+  <div class="hero">
   <section class="identity" aria-labelledby="site-name">
     <div class="avatar-block">
       <div class="avatar has-img"><img src="assets/img/01-avatar.jpg" alt="王欣阳职业照"></div>
@@ -62,6 +64,7 @@
     <p><span class="lang-zh">我把工作重心放在大模型 Agent 的决策层：同一个问题在不同场景里反复出现——这次要不要查库，要不要继续往下推理，怎么证明改动有效，以及人应该在哪一步进来。围绕这四个问题，我做过的东西连成了一条线：用免训练门控决定检索时机，用置信度早退砍掉冗余往返，用评测基准把「答得全」和「不乱说」分开衡量，再用受控实验找出人介入的有效位置。</span><span class="lang-en">My work centres on the decision layer of LLM agents. The same questions recur across settings: should we retrieve now, should we keep reasoning, how do we prove an improvement, and where should a human step in. The projects below form one line of work: training-free gating decides when to retrieve, confidence-based early exit removes redundant round trips, an evaluation benchmark separates coverage from faithfulness, and controlled experiments locate useful points of human intervention.</span></p>
     <p><span class="lang-zh">这四个问题分别落在 DentalGPT、BioMed-RAG、ASTRA-QA 和假新闻辨别研究里；更早的淋巴瘤诊断工作让我习惯把方法放到真实的医生与数据面前验证。研究证据见 <a href="publications/index.html">论文</a>，系统实现见 <a href="projects/index.html">项目</a>。</span><span class="lang-en">These four questions live in DentalGPT, BioMed-RAG, ASTRA-QA and the fake-news judgement study; earlier lymphoma work taught me to test methods against real clinicians and real data. For research evidence see <a href="publications/index.html">publications</a>; for system implementations see <a href="projects/index.html">projects</a>.</span></p>
   </section>
+  </div>
 
   <section class="sec" aria-labelledby="route-title">
     <div class="sec-title"><h2 id="route-title"><span class="lang-zh">去哪里看</span><span class="lang-en">Where to go</span></h2></div>

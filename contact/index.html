@@ -12,10 +12,7 @@
 <a class="skip-link" href="#main"><span class="lang-zh">跳到主要内容</span><span class="lang-en">Skip to main content</span></a>
 <header class="site-nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html" title="回到首页 / Back to home">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-      <span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span>
-    </a>
+    <a class="brand" href="../index.html" title="回到首页 / Back to home"><span class="lang-zh">王欣阳</span><span class="lang-en">Xinyang Wang</span></a>
     <nav class="nav-menu" aria-label="主导航 / Main navigation"><a href="../about/index.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a><a href="../publications/index.html"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a><a href="../projects/index.html"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a><a href="../contact/index.html" aria-current="page"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></nav>
     <div class="nav-tools">
       <span class="lang-switch" role="group" aria-label="Language switch / 语言切换">
@@ -23,6 +20,10 @@
         <span class="sep" aria-hidden="true">/</span>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换到深色模式" data-label-zh="切换到深色模式" data-label-en="Switch to dark mode" aria-pressed="false" title="切换明暗主题 / Toggle light and dark theme">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
       <a class="nav-cta" href="../contact/index.html"><span class="lang-zh">下载简历</span><span class="lang-en">Download CV</span></a>
     </div>
     <details class="nav-mobile">
@@ -32,16 +33,16 @@
   </div>
 </header>
 <main id="main" class="wrap">
-<nav class="crumb" aria-label="Breadcrumb / 面包屑"><a href="../index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a><span>›</span><span class="lang-zh">联系</span><span class="lang-en">Contact</span></nav>
+
 <div class="page-head"><h1><span class="lang-zh">联系我</span><span class="lang-en">Contact me</span></h1><p class="lead"><span class="lang-zh">简历在这里，也可以直接写信。只公开邮箱与 GitHub。</span><span class="lang-en">The CV is here, and you can write to me directly. Only my email and GitHub are public.</span></p></div>
 
   <section class="sec" aria-labelledby="resume-title">
     <div class="sec-title"><h2 id="resume-title"><span class="lang-zh">简历下载</span><span class="lang-en">CV download</span></h2></div>
     <div class="resume-grid"><div class="resume-item">
-        <a class="pdf-tile" href="../assets/files/Wang_Xinyang_Resume_CN.pdf" download
-           aria-label="中文简历 PDF 第一页封面占位，1240×1754 / Chinese CV first-page placeholder, 1240×1754">
-          <span class="ext">PDF</span>
-          <span class="fmt">A4 · 1.0 MB</span>
+        <a class="pdf-tile has-cover"
+           href="../assets/files/Wang_Xinyang_Resume_CN.pdf" download
+           aria-label="中文简历首页预览，点击下载 PDF / Preview of the Chinese resume first page; click to download the PDF">
+          <img src="../assets/img/19-resume-cn-cover.png" alt="中文简历首页预览 / Preview of the Chinese resume, first page">
         </a>
         <h3><span class="lang-zh">中文简历</span><span class="lang-en">Chinese CV</span></h3>
         <p class="file mono">Wang_Xinyang_Resume_CN.pdf</p>
